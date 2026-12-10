@@ -61,6 +61,11 @@ jobs:
       # schedule. Here, not in validate.yml, which a change under site/ never runs.
       - name: Check what the site says about itself
         run: node scripts/site_facts_test.mjs
+      # The one counting rule (lib/workshop_counts.mjs), and the scan that no
+      # page under site/src prints an entry count as a number of workshops.
+      # Here for the same reason: a page edit never triggers validate.yml.
+      - name: Check every workshop count follows the one rule
+        run: node scripts/workshop_counts_test.mjs
       - run: npm ci --prefix site
       - name: Build site
         env:

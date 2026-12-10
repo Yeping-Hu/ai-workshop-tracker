@@ -1970,6 +1970,8 @@ number of records, and the Pagefind sanity check counts pages.
 `scripts/workshop_counts_test.mjs` pins the rule (each fixture checked to fail
 with its rule removed) and fails if any page under `site/src` prints a
 `.length` as a number of workshops or editions — 16 sites did before the rule.
+It runs in `pr-build-check.yml`, which every push runs, because a page edit
+alone never triggers `validate.yml`.
 
 **Structured data (JSON-LD).** Pages emit schema.org metadata through a named
 `head` slot in `Base.astro`: each workshop page carries a `BreadcrumbList` and,

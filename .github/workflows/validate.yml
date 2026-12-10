@@ -99,8 +99,6 @@ jobs:
         run: node scripts/official_list_test.mjs
       - name: Test official-list reconciliation against the corpus
         run: node scripts/official_match_test.mjs
-      - name: Test the one workshop-count rule (tracks once, other events apart)
-        run: node scripts/workshop_counts_test.mjs
       - name: Test official-list decisions (a later verdict supersedes the earlier one)
         run: node scripts/mark_not_running_test.mjs
       - name: Test official-list fetching (page cache, empty-read retry budget)
