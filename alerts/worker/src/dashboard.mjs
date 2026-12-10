@@ -167,6 +167,33 @@ function matcherSection(m, days) {
     </section>`;
 }
 
+/**
+ * The sign-up form's optional "how did you hear about AI Workshop Tracker?",
+ * counted at confirmation (alerts/heard.mjs): a month and an answer, never an
+ * address. Its job is the one referrer logs cannot do — say whether AI
+ * assistants bring anyone — so the AI share is stated outright.
+ */
+function heardSection(h, months) {
+  if (!h) return '';
+  const head = `<h2>How they heard <span class="sub">at confirmation · last ${n(months)} months</span></h2>`;
+  if (!h.total) {
+    return `<section class="card">
+        ${head}
+        <p class="empty">No confirmations counted yet. Each one adds to a monthly tally of the form's optional answer, never stored with the address.</p>
+      </section>`;
+  }
+  const ai = h.answers.find((a) => a.code === 'ai')?.n ?? 0;
+  return `
+    <section class="card">
+      ${head}
+      ${bars(h.answers.filter((a) => a.n > 0), { label: 'label', empty: 'no one has answered yet' })}
+      <dl>
+        <dt>Answered</dt><dd>${n(h.answered)} of ${n(h.total)}</dd>
+        <dt>AI assistant</dt><dd class="${ai ? '' : 'zero'}">${h.answered ? `${n(ai)} (${Math.round((100 * ai) / h.answered)}%)` : '0'}</dd>
+      </dl>
+    </section>`;
+}
+
 function trafficSection(t) {
   if (!t || t.error) {
     const why =
@@ -334,6 +361,8 @@ export function renderDashboard(stats) {
       <p class="empty">From the timezone the browser reported at signup. No IP lookup.</p>
     </section>
 
+    ${heardSection(stats.heard, stats.heard_months ?? 12)}
+
     ${matcherSection(stats.matcher, stats.days)}
 
     ${trafficSection(stats.traffic)}
@@ -344,7 +373,8 @@ export function renderDashboard(stats) {
     behind it cannot return one. For individual records use
     <code>node scripts/alerts_stats.mjs</code> or query D1 directly.<br>
     ${attention ? 'Pending or suppressed rows are highlighted above. ' : ''}Traffic is cached for 15 minutes.
-    Matcher searches are counted once past the human check, as a number per day.
+    Matcher searches are counted once past the human check, as a number per day;
+    "How they heard" once per confirmed address, as a number per month.
   </footer>
 </div>
 </body>

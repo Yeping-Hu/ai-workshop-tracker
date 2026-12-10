@@ -17,6 +17,8 @@
  */
 import { conferences, topics } from '../lib/data';
 import { ALERTS_API, ALERTS_FROM, TURNSTILE_SITE_KEY, href } from '../lib/site';
+// @ts-ignore - shared plain-JS module: the answers the Worker accepts and counts
+import { HEARD_SOURCES } from '../../../alerts/heard.mjs';
 
 interface Props {
   /** Headline above the form. The homepage and /saved/ frame it differently. */
@@ -170,6 +172,18 @@ const topicList = [...topics].sort((a: any, b: any) => a.label.localeCompare(b.l
           Alert me whenever a saved workshop's deadline changes
         </label>
       </fieldset>
+
+      {/* Optional, and never stored with the address: the answer rides in the
+          confirm link and becomes one in an anonymous monthly tally when the
+          address is confirmed (alerts/heard.mjs). It is how the site learns
+          whether AI assistants send anyone, which referrer logs cannot see. */}
+      <label class="alerts-heard">
+        <span class="alerts-legend">How did you hear about AI Workshop Tracker? <span class="muted">(optional)</span></span>
+        <select name="heard" id="alertsHeard">
+          <option value="" selected>Choose one</option>
+          {HEARD_SOURCES.map((s: any) => <option value={s.code}>{s.label}</option>)}
+        </select>
+      </label>
 
       {TURNSTILE_SITE_KEY && (
         <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-appearance="interaction-only"></div>
@@ -330,6 +344,8 @@ const topicList = [...topics].sort((a: any, b: any) => a.label.localeCompare(b.l
               // a page, so moving city fixes itself.
               tz: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch { return null; } })(),
               notify: picked('notify'),
+              // Omitted when left on "Choose one", so a blank answer sends nothing.
+              ...(form.querySelector('select[name="heard"]')?.value ? { heard: form.querySelector('select[name="heard"]').value } : {}),
               turnstile_token,
             }),
           });
@@ -478,6 +494,18 @@ const topicList = [...topics].sort((a: any, b: any) => a.label.localeCompare(b.l
     padding: 0;
     margin-bottom: 0.15rem;
   }
+  /* The optional question: a label over a select, as narrow as its answers. */
+  .alerts-heard { display: grid; gap: 0.35rem; margin: 0.85rem 0 0; max-width: 30rem; }
+  .alerts-heard .alerts-legend .muted { text-transform: none; letter-spacing: 0; }
+  .alerts-heard select {
+    font: inherit;
+    font-size: 0.92rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem;
+  }
   details.dd[data-disabled] { opacity: 0.45; pointer-events: none; }
   .alerts-signup .cf-turnstile { margin-top: 0.85rem; }
   .alerts-status { margin-top: 0.8rem !important; font-size: 0.9rem; }
@@ -490,6 +518,7 @@ const topicList = [...topics].sort((a: any, b: any) => a.label.localeCompare(b.l
      deliberately left alone — the submit handler resets the widget, which does
      not work inside a display:none parent. */
   .alerts-signup[data-sent] .alerts-cadence,
+  .alerts-signup[data-sent] .alerts-heard,
   .alerts-signup[data-sent] .alerts-row .dd,
   .alerts-signup[data-sent] .alerts-hint { display: none; }
   .alerts-sr {

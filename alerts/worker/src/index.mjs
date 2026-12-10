@@ -60,6 +60,7 @@ import { verifyAccessJwt } from './access.mjs';
 import { renderDashboard } from './dashboard.mjs';
 import { matchPaper, validateInput } from '../../fit.mjs';
 import { bumpUsage, foldUsage, pruneBefore, PRUNE_SQL } from '../../usage.mjs';
+import { cleanHeard, bumpHeard, monthOf, heardSql, foldHeard } from '../../heard.mjs';
 // The same client the pipeline jobs use — pure on purpose, so it bundles here.
 import { askJev } from '../../../lib/jev.mjs';
 
@@ -417,6 +418,10 @@ async function handleSubscribe(request, env) {
   if (!cadence) return fail(request, env, 400, 'no_notifications');
   const scope = SCOPES.has(body.scope) ? body.scope : 'all';
   const tz = cleanTz(body.tz);
+  // The optional "how did you hear" answer. Never written to the row: it rides
+  // in the confirm token and is counted, anonymously, at confirmation
+  // (alerts/heard.mjs). Anything but a known answer is dropped.
+  const heard = cleanHeard(body.heard);
 
   const existing = await getSubscriber(env, email);
   const ts = nowIso();
@@ -518,7 +523,7 @@ async function handleSubscribe(request, env) {
 
   const row = await getSubscriber(env, email);
   const token = await mintToken(
-    { email, nonce: row.nonce, purpose: 'confirm', ttlSeconds: CONFIRM_TTL_S },
+    { email, nonce: row.nonce, purpose: 'confirm', ttlSeconds: CONFIRM_TTL_S, heard },
     env.HMAC_SECRET,
   );
   const confirmUrl = `${new URL(request.url).origin}/confirm?token=${encodeURIComponent(token)}`;
@@ -547,6 +552,12 @@ async function handleConfirm(request, env) {
     await env.DB.prepare('UPDATE subscribers SET confirmed_at = ?, updated = ? WHERE email = ?')
       .bind(nowIso(), nowIso(), payload.e)
       .run();
+    // The first confirmation only, so each address counts once: one more in
+    // this month's tally for the answer the token carries, or `none`. The
+    // answer is not stored anywhere else, and a failed count never fails the
+    // confirmation.
+    const counted = await bumpHeard(env.DB, monthOf(), cleanHeard(payload.h));
+    if (!counted.ok) console.warn('heard-about not counted', counted.error);
   }
 
   // The manage token rides in the URL **fragment**: fragments are never sent to
@@ -1107,6 +1118,9 @@ async function handleAdmin(request, env, path) {
  * dashboard that renders nothing because someone else's API is slow is worse
  * than one that shows the subscriber numbers with a note where the chart goes.
  */
+/** The "How they heard" card's window, in calendar months including this one. */
+const HEARD_MONTHS = 12;
+
 async function collectStats(env, daysParam) {
   const days = Math.min(Math.max(Math.floor(Number(daysParam) || 30), 1), 365);
   const rows = async (sql) => (await env.DB.prepare(sql).all()).results ?? [];
@@ -1133,6 +1147,8 @@ async function collectStats(env, daysParam) {
     cadence: foldCadence(await rows(STATS_SQL.cadences())),
     regions: foldRegions(await rows(STATS_SQL.timezones())),
     matcher: foldUsage(await rows(STATS_SQL.matchUsage(days)), days, today()),
+    heard: foldHeard(await rows(heardSql(HEARD_MONTHS))),
+    heard_months: HEARD_MONTHS,
     traffic: await goatcounter(env),
   };
 }

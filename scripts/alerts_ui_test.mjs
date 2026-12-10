@@ -21,6 +21,7 @@
  * nothing but a browser can check it.
  */
 import { chromium } from 'playwright';
+import { HEARD_CODES } from '../alerts/heard.mjs';
 
 const BASE = process.argv[2] || 'http://localhost:4321';
 let pass = 0, fail = 0;
@@ -44,11 +45,16 @@ page.on('console', (m) => {
 // form is built to tolerate its absence (the Worker fails closed instead), so
 // aborting it exercises a shape that really occurs — an ad blocker eating it.
 await page.route('**challenges.cloudflare.com**', (r) => r.abort());
-await page.route('**/subscribe', (r) => r.fulfill({
-  status: 200,
-  contentType: 'application/json',
-  body: JSON.stringify({ ok: true, message: 'Check your inbox to confirm your subscription.' }),
-}));
+// Every body the form posts, so what it sends can be checked as well as what it shows.
+const posted = [];
+await page.route('**/subscribe', (r) => {
+  try { posted.push(r.request().postDataJSON()); } catch { posted.push(null); }
+  return r.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ ok: true, message: 'Check your inbox to confirm your subscription.' }),
+  });
+});
 
 await page.goto(BASE, { waitUntil: 'domcontentloaded' });
 const box = page.locator('details.alerts-signup').first();
@@ -63,6 +69,12 @@ const hint = box.locator('.alerts-hint');
 check('hint names the sending address', (await hint.innerText()).includes('@'), await hint.innerText());
 check('hint is visible', await hint.isVisible());
 check('preference fieldsets visible', await box.locator('fieldset.alerts-cadence').first().isVisible());
+// The optional "how did you hear" question: its answers are the Worker's own
+// vocabulary (alerts/heard.mjs), and nothing is chosen until the reader does.
+const heardSelect = box.locator('select[name="heard"]');
+check('the optional "how did you hear" question is shown, unanswered', (await heardSelect.isVisible()) && (await heardSelect.inputValue()) === '');
+const heardValues = await heardSelect.locator('option').evaluateAll((os) => os.map((o) => o.value));
+check('...offering exactly the answers the Worker counts', JSON.stringify(heardValues) === JSON.stringify(['', ...HEARD_CODES]), heardValues.join(','));
 check('button reads Subscribe', (await box.locator('#alertsSubmit').innerText()).trim() === 'Subscribe');
 // Captured, not hard-coded: this line is marketing copy and gets rewritten. What
 // must hold is that it starts on the pitch, switches to the pending message, and
@@ -88,6 +100,8 @@ check('button relabelled to resend', (await box.locator('#alertsSubmit').innerTe
 // only in-page recovery from a typo or a mail that never arrived.
 check('button stays enabled', await box.locator('#alertsSubmit').isEnabled());
 check('preference fieldsets hidden', !(await box.locator('fieldset.alerts-cadence').first().isVisible()));
+check('the question is hidden with them', !(await heardSelect.isVisible()));
+check('left unanswered, nothing about it is sent', posted.length === 1 && posted[0] && !('heard' in posted[0]), JSON.stringify(posted[0]));
 check('facet pickers hidden', !(await box.locator('.alerts-row details.dd').first().isVisible()));
 check('pre-submit hint hidden', !(await hint.isVisible()));
 check('privacy note still visible', await box.locator('.alerts-privacy').isVisible());
@@ -110,8 +124,10 @@ console.log('— a collapsed box still says something is pending —');
 // Three of the four placements render collapsed; the summary hint is the only
 // line visible once it is shut, so this is what stops them reverting to a
 // clean, unmet offer after someone has already signed up.
+await heardSelect.selectOption('ai');
 await box.locator('#alertsSubmit').click();
 await page.waitForFunction(() => document.querySelector('#alertsStatus')?.classList.contains('is-ok'), null, { timeout: 8000 });
+check('an answer is sent as its code, and only that', posted.length === 2 && posted[1]?.heard === 'ai', JSON.stringify(posted[1]));
 await box.locator('summary.alerts-summary').click();
 await page.waitForTimeout(200);
 check('summary hint survives collapse', (await box.locator('.alerts-summary-hint').innerText()).includes('check your inbox to confirm'));

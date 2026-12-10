@@ -1255,6 +1255,24 @@ The decisions worth knowing before changing anything here:
   `kv` tables hold workshop data only, which is why the Action can log slugs and
   counts freely — and why it logs nothing else. Unsubscribing is a `DELETE`, not
   a flag; there is no deactivated state to accumulate.
+- **"How did you hear about AI Workshop Tracker?" is a tally, never a field.**
+  The sign-up form asks it, optionally, from a fixed list with an "AI
+  assistant" answer of its own — referrer logs cannot see a visit that an
+  assistant's answer or a colleague prompted, and this is the one direct
+  measure of whether being cited by AI assistants brings anyone. The answer is
+  never written to the subscriber row: `/subscribe` puts it in the signed
+  confirm token (`h`, confirm tokens only), and `/confirm`, on an address's
+  first confirmation only, adds one to `kv` key `heard:<YYYY-MM>:<answer>`
+  (`none` when unanswered) and keeps nothing else (`alerts/heard.mjs`). A
+  month rather than a day, so a tally cannot be lined up with one confirmation
+  time; at confirmation rather than sign-up, so a typo or a stranger's address
+  never counts and each address counts once; in `kv` for the reason the
+  matcher's tally is, so no migration stands between a deploy and the first
+  count; and a failed count never fails the confirmation. The dashboard's "How
+  they heard" card states the AI share outright. Pinned by
+  `scripts/alerts_heard_test.mjs`, including that no statement on the
+  subscribers table names the answer, and by `alerts_ui_test.mjs` for what the
+  form sends (nothing when left blank).
 
 The full operational picture — setup, secrets, dry runs, manual deletion,
 provider cutover — is in [ALERTS.md](ALERTS.md).

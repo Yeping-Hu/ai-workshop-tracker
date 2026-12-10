@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { SQL, foldCadence, foldRegions, regionOf, fillDays, UNKNOWN_REGION } from '../alerts/stats.mjs';
 import { foldUsage } from '../alerts/usage.mjs';
 import { renderDashboard } from '../alerts/worker/src/dashboard.mjs';
+import { foldHeard } from '../alerts/heard.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -130,6 +131,11 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       { day: '2026-08-17', counter: 'failed', n: 1 }, { day: '2026-08-17', counter: 'turned_away', n: 3 },
       { day: '2026-08-17', counter: 'jev_requests', n: 190 }, { day: '2026-08-17', counter: 'input_tokens', n: 612000 },
     ], 30, '2026-08-17'),
+    heard: foldHeard([
+      { month: '2026-07', code: 'search', n: 3 }, { month: '2026-08', code: 'ai', n: 2 },
+      { month: '2026-08', code: 'colleague', n: 1 }, { month: '2026-08', code: 'none', n: 4 },
+    ]),
+    heard_months: 12,
     traffic: { total: 1234, by_day: [{ day: '2026-08-16', n: 40 }, { day: '2026-08-17', n: 60 }],
                pages: [{ path: '/', n: 900 }], referrers: [{ name: 'google', n: 30 }],
                locations: [{ name: 'United States', n: 500 }] },
@@ -170,6 +176,17 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   // /admin/stats from a Worker one deploy behind has no `matcher`; the page must not throw on it.
   const before = renderDashboard({ ...stats, matcher: undefined });
   check('stats without a matcher figure still render', before.includes('Mailable') && !before.includes('Paper matcher'));
+
+  /* "How they heard": the form's optional answer, a monthly tally per answer. */
+  check('shows how confirmed subscribers heard about the site', /How they heard/.test(html) && html.includes('Google or another search engine'));
+  check('...how many answered at all', /Answered<\/dt><dd>6 of 10</.test(html));
+  check('...and the AI-assistant share outright, the reason the question exists', /AI assistant<\/dt><dd class="">2 \(33%\)</.test(html));
+  check('...listing only the answers someone gave', !html.includes('Somewhere else'));
+  check('an empty tally says so instead of drawing bars',
+    /How they heard[\s\S]*No confirmations counted yet/.test(renderDashboard({ ...stats, heard: foldHeard([]) })));
+  // A Worker one deploy behind sends no `heard`; the page must not throw on it.
+  const noHeard = renderDashboard({ ...stats, heard: undefined });
+  check('stats without the tally still render', noHeard.includes('Mailable') && !noHeard.includes('<h2>How they heard'));
 
   // Escaping: GoatCounter returns page paths and referrer names from the open
   // internet, so they are untrusted strings on a privileged page.

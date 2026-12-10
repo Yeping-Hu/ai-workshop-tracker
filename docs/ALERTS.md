@@ -494,6 +494,19 @@ A flagged "Ended unavailable" is a visitor who was told the matcher is off; the
 cause is under "The paper matcher says it is unavailable" below. Only requests that
 passed Turnstile are counted, so the card is people, not probes.
 
+The **How they heard** card is the sign-up form's optional "How did you hear
+about AI Workshop Tracker?", counted once per address at its first
+confirmation as a monthly tally in `kv` (`heard:<YYYY-MM>:<answer>`, `none`
+when the question was left blank; `alerts/heard.mjs`, ARCHITECTURE.md "Email
+alerts"). The answer is never stored with the address, so there is nothing to
+look up per subscriber. No migration: the first confirmation after the Worker
+that introduced it deployed is the first one counted. To read it without the
+dashboard:
+
+```bash
+npx wrangler d1 execute aiwt-alerts --remote --command "SELECT k, v FROM kv WHERE k LIKE 'heard:%' ORDER BY k"
+```
+
 The queries behind it live in `alerts/stats.mjs` and are shared with
 `scripts/alerts_stats.mjs`, so the page and the terminal cannot drift into
 disagreeing about how many people are subscribed. The script still reads D1

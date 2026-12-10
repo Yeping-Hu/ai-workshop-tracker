@@ -5,7 +5,10 @@
  *
  *     v1.<base64url(payloadJson)>.<base64url(hmacSha256(payloadJson, secret))>
  *
- * with payload `{ e: email, n: nonce, p: purpose, x: expiryEpochSeconds|null }`.
+ * with payload `{ e: email, n: nonce, p: purpose, x: expiryEpochSeconds|null }`,
+ * plus, on a confirm token only, `h`: the sign-up form's optional "how did you
+ * hear about us" answer, carried here so the confirmation can count it
+ * (alerts/heard.mjs) without the subscriber row ever holding it.
  *
  * Two properties do the security work:
  *
@@ -115,9 +118,10 @@ export async function sha256Hex(input) {
 /**
  * Build a token payload. `ttlSeconds` null means "no expiry" — correct for
  * `manage` and `unsub`, which are revoked by rotating the subscriber's nonce
- * instead.
+ * instead. `heard` is kept on a confirm token only, and only when given: no
+ * other token has a reason to carry it.
  */
-export function tokenPayload({ email, nonce, purpose, ttlSeconds = null, nowS = null }) {
+export function tokenPayload({ email, nonce, purpose, ttlSeconds = null, nowS = null, heard = null }) {
   if (!PURPOSES.includes(purpose)) throw new Error(`unknown token purpose: ${purpose}`);
   const issued = nowS ?? Math.floor(Date.now() / 1000);
   return {
@@ -125,6 +129,7 @@ export function tokenPayload({ email, nonce, purpose, ttlSeconds = null, nowS = 
     n: String(nonce),
     p: purpose,
     x: ttlSeconds == null ? null : issued + ttlSeconds,
+    ...(purpose === 'confirm' && typeof heard === 'string' && heard ? { h: heard } : {}),
   };
 }
 
