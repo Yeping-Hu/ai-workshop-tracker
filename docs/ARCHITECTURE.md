@@ -2035,9 +2035,29 @@ the redirect derivation and the short-name rules.
 
 **`llms.txt`.** `/llms.txt` (`site/src/pages/llms.txt.ts`, a static endpoint like
 `rss.xml.ts`) is the [llms.txt](https://llmstxt.org/) summary: what the site is,
-where the machine-readable JSON API and RSS feed live, the URL patterns for hubs
-and workshop pages, and the conferences covered. Its conference list, full names,
-ids, and counts are all derived from the data at build time, so it never drifts.
+its quick facts (below), where the machine-readable JSON API and RSS feed live,
+the URL patterns for hubs and workshop pages, and the conferences covered. Its
+conference list, full names, ids, and counts are all derived from the data at
+build time, so it never drifts.
+
+**What the site says about itself.** About opens with "AI Workshop Tracker in
+brief", ten-odd questions and answers that llms.txt repeats word for word and
+About marks up as `FAQPage`, all built by `siteFacts()` in
+`site/src/lib/facts.mjs`. In the 2026-12-08 baseline, assistants asked what the
+site is filled the gaps themselves — one counted ACL among the conferences
+covered, others quoted a stale "650+" from an outside page, none knew how often
+anything updates. So each answer opens with the answer and names AI Workshop
+Tracker in its first sentence (the sentence that gets quoted, so it must make
+sense alone); every number comes from the build (counts by the one counting
+rule above); the "does not track" list is a short list of conferences people
+ask about, filtered against `conferences.yml` so one added later drops out of
+it by itself; the calendar and alerts answers follow `CALENDAR_ENABLED` and
+`PUBLIC_ALERTS_API`; and each update cadence comes from `CADENCE`, one row per
+workflow. `scripts/site_facts_test.mjs` checks those rows against the
+workflows' cron schedules, so changing a schedule names the sentence to change
+with it, and pins the other rules (each check confirmed to fail with its rule
+removed). It runs in `pr-build-check.yml`, beside the `/tools/` registry check,
+because `validate.yml` never runs for a change under `site/`.
 
 **"Browse by conference" footer.** `Base.astro` links to every hub from the
 sitewide footer (iterating `conferences`), giving the hubs an internal link from

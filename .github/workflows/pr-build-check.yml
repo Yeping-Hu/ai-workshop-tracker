@@ -55,6 +55,12 @@ jobs:
       # per entry) before the build spends minutes rendering them.
       - name: Check the /tools/ registry
         run: node scripts/tools_registry_test.mjs
+      # About's facts and llms.txt are built from site/src/lib/facts.mjs; this
+      # checks each answer names the site, the "not covered" list never names a
+      # covered conference, and every stated update cadence is its workflow's
+      # schedule. Here, not in validate.yml, which a change under site/ never runs.
+      - name: Check what the site says about itself
+        run: node scripts/site_facts_test.mjs
       - run: npm ci --prefix site
       - name: Build site
         env:

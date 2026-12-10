@@ -1,16 +1,39 @@
 ---
 import Base from '../components/Base.astro';
-import { conferences, paperCount, totalCounts } from '../lib/data';
-import { REPO_URL, ALERTS_API, SUPPORT_URL, href } from '../lib/site';
+import { conferences, paperCount, totalCounts, editionCounts } from '../lib/data';
+import { REPO_URL, ALERTS_API, SUPPORT_URL, CALENDAR_ENABLED, href } from '../lib/site';
+import { siteFacts } from '../lib/facts.mjs';
+
+// The site's facts about itself, answer first and in its own name, so an AI
+// assistant asked "what is AI Workshop Tracker?" quotes them instead of
+// guessing. One function builds them for this page and for llms.txt
+// (site/src/lib/facts.mjs says why each answer is shaped as it is); they are
+// shown here AND marked up as FAQPage, whose answers must be visible text.
+const facts = siteFacts({
+  siteHost: Astro.site ? new URL(Astro.site).host : 'aiworkshoptracker.com',
+  conferences,
+  editionCounts,
+  paperCount,
+  alertsOn: Boolean(ALERTS_API),
+  calendarOn: CALENDAR_ENABLED,
+});
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: facts.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
 
 <Base title="About AI Workshop Tracker — how the deadlines are collected" siteSuffix={false} description="What the AI Workshop Tracker is, where its workshop deadlines and accepted-paper lists come from, how accurate they are, and how to add or fix an entry.">
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
   <section class="masthead">
     <p class="eyebrow">About this site</p>
     <h1>Why this exists</h1>
     <p class="lede">
-      This site is that missing board, where every workshop deadline and every workshop paper
-      become searchable in one place.
+      AI Workshop Tracker is that missing board, where every workshop deadline and every workshop
+      paper become searchable in one place.
     </p>
     <div class="statline">
       <span><strong>{totalCounts.workshops.toLocaleString('en-US')}</strong> workshop editions</span>
@@ -27,6 +50,18 @@ import { REPO_URL, ALERTS_API, SUPPORT_URL, href } from '../lib/site';
       never had one. The accepted papers are just as scattered, spread across hundreds of separate
       workshop pages and proceedings sites, with no way to search across all of them at once.
     </p>
+
+    <section class="about-sec" id="facts">
+      <h2>AI Workshop Tracker in brief</h2>
+      <dl class="about-body about-facts">
+        {facts.map((f) => (
+          <Fragment>
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </Fragment>
+        ))}
+      </dl>
+    </section>
 
     <section class="about-sec">
       <h2>Where the data comes from</h2>
@@ -232,6 +267,11 @@ import { REPO_URL, ALERTS_API, SUPPORT_URL, href } from '../lib/site';
   /* The shared banner leads a page; nested in a section it only needs to sit
      between two paragraphs. */
   .about-body .cta { margin: 0.9rem 0; padding: 1rem 1.15rem; }
+  /* The facts read as question, then answer, like the conference pages' FAQ. */
+  .about-facts { margin: 0; }
+  .about-facts dt { font-weight: 600; margin-top: 1rem; }
+  .about-facts dt:first-child { margin-top: 0; }
+  .about-facts dd { margin: 0.3rem 0 0; color: var(--muted); }
 
   @media (max-width: 900px) {
     /* Without the rail the container is wider than the text it holds, which

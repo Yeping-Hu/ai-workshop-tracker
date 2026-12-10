@@ -15,6 +15,12 @@ the repo owner (that email is the alert channel; the editions sync also opens a
 `data-health` issue, see below). Community submissions via the issue form still arrive as pull requests
 for human review, as do dependency updates.
 
+About's "How often is AI Workshop Tracker updated?" answer states the cadence of
+six of the jobs below (deploy, the imminent re-check, the editions sync,
+discovery, the official-list check, the paper refresh) from `CADENCE` in
+`site/src/lib/facts.mjs`; `scripts/site_facts_test.mjs` fails when one of their
+schedules no longer matches what the page says, naming the sentence.
+
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `validate.yml` | PRs & pushes touching data, `schema/`, `scripts/`, `lib/` or a workflow | Schema + sanity checks and every standalone suite; comments fixes on the PR. Workflows are in the trigger because a dozen suites read them and one runs the JavaScript inside two of them |
