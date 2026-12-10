@@ -894,8 +894,11 @@ What the pages do with it:
   when a table is actually there.
 - **The cross-conference page** (`/conference/`, `conference/index.astro`)
   is one table of the editions the hubs headline — paper and abstract
-  deadlines with countdown and local time, notification, dates and place, a
-  link to each conference's workshops — ordered by `editionOrder` (open calls
+  deadlines with countdown and local time, notification, dates and place, and
+  the row's own edition's workshop count linking to its year page (the number
+  that page states, or "not announced yet"), with the conference's total over
+  its other years on a second line that names them ("219 across 2024–2026",
+  linking to the hub) — ordered by `editionOrder` (open calls
   first, soonest first, then the unannounced, then closed calls for a
   conference still ahead, then conferences held), with a "when each call
   usually closes" list derived from past editions (`typicalTiming`) and a
@@ -1956,7 +1959,8 @@ acknowledged as running but absent from the conference's official list
 group: not running only when no track runs. The reason is what gets quoted.
 On 2026-12-08 AI assistants answered "NeurIPS 2026 has 127 workshops" (the
 year page's running entries) against the conference's own 102, and took the
-`/conference/` table's all-years 248 for one year; by the rule the year page
+`/conference/` table's all-years 248, printed in the NeurIPS 2026 row, for
+that year's count (the row now counts its own edition); by the rule the year page
 says 103 workshops and 12 other events, and a hub says its total per year
 ("219 … (103 in 2026, 61 in 2025, 55 in 2024)") so a sum over years is never
 read as one. Entry counts stay where entries are meant: the board's open-call

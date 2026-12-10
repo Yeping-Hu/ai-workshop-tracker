@@ -1,6 +1,6 @@
 ---
 import Base from '../../components/Base.astro';
-import { workshops, conferences, editions, acceptanceRates, countsForConference } from '../../lib/data';
+import { workshops, conferences, editions, acceptanceRates, countsFor, countsForConference, editionCounts } from '../../lib/data';
 import { href } from '../../lib/site';
 import { featuredEdition, previousEdition, editionOrder, typicalTiming, latestAcceptanceRate, formatRate } from '../../../../lib/editions.mjs';
 
@@ -19,15 +19,27 @@ import { featuredEdition, previousEdition, editionOrder, typicalTiming, latestAc
 // editionOrder: open calls first, soonest first. No search-index attributes,
 // like the hubs. Joins the sitemap automatically; /conference/<id>/ pages
 // link back here, and the footer links it from every page.
+//
+// The Workshops column counts the row's OWN edition, the number its year page
+// states, and gives the conference's total over every tracked year on a second
+// line that names those years. It once printed the all-years total alone, in a
+// row headed "NeurIPS 2026": "248 workshops" (entries, 2024–2026) was read —
+// by an AI assistant on 2026-12-08 — as NeurIPS 2026's count. Both numbers come
+// from the one counting rule (lib/workshop_counts.mjs).
+const yearSpan = (ys: number[]) =>
+  ys.length ? (Math.min(...ys) === Math.max(...ys) ? String(ys[0]) : `${Math.min(...ys)}–${Math.max(...ys)}`) : '';
 const rows = conferences
   .map((c: any) => {
     const ed = featuredEdition(editions, c.id);
     const mine = workshops.filter((w: any) => w.conference === c.id);
+    const wsYears = editionCounts.filter((r) => r.conference === c.id && r.workshops > 0).map((r) => r.year);
     return {
       conf: c,
       ed,
       prev: ed && !ed.paper_deadline ? previousEdition(editions, c.id, ed.year) : null,
-      workshops: countsForConference(c.id).workshops,
+      edWorkshops: ed ? countsFor(c.id, ed.year).workshops : 0,
+      allWorkshops: countsForConference(c.id).workshops,
+      allYears: yearSpan(wsYears),
       open: mine.filter((w: any) => w.statusLabel === 'Open call').length,
       timing: typicalTiming(editions, c.id, c.typical_month),
       rate: latestAcceptanceRate(acceptanceRates, c.id),
@@ -42,7 +54,7 @@ const yearRange = years.length ? (Math.min(...years) === Math.max(...years) ? St
 // Conferences by tracked workshops, largest first: the three biggest name
 // the title, the description names them all (about 170 characters).
 const bySize = [...conferences]
-  .map((c: any) => ({ name: c.name as string, n: workshops.filter((w: any) => w.conference === c.id).length }))
+  .map((c: any) => ({ name: c.name as string, n: countsForConference(c.id).workshops }))
   .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name))
   .map((c) => c.name);
 const names = bySize;
@@ -171,7 +183,15 @@ const listLd = {
               {r.ed.url && <div class="small"><a href={r.ed.url} rel="noopener">{hostOf(r.ed.url)} ↗</a></div>}
             </td>
             <td class="dl-ws">
-              <a href={href(`/conference/${r.conf.id}/`)}>{num(r.workshops)} workshops</a>
+              {r.edWorkshops > 0 ? (
+                <a class="dl-ws-ed" href={href(`/conference/${r.conf.id}/${r.ed.year}/`)}>{num(r.edWorkshops)} workshop{r.edWorkshops === 1 ? '' : 's'}</a>
+              ) : (
+                <span class="dl-ws-ed muted">Workshops not announced yet</span>
+              )}
+              {/* Only when other years add to it; "across" a span, "in" one year. */}
+              {r.allWorkshops > r.edWorkshops && (
+                <div class="small"><a class="dl-ws-all muted" href={href(`/conference/${r.conf.id}/`)}>{num(r.allWorkshops)} {r.allYears.includes('–') ? 'across' : 'in'} {r.allYears}</a></div>
+              )}
               {r.open > 0 && <div class="small abs-open">{r.open} open call{r.open === 1 ? '' : 's'}</div>}
             </td>
           </tr>

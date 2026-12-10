@@ -1745,6 +1745,24 @@ await page.evaluate(() => localStorage.clear());
   check('open calls come first, each with a ticking countdown', dlRows.every((r, i) => !r.open || (r.counting && dlRows.slice(0, i).every((p) => p.open))) && (!anyOpen || dlRows[0].open));
   check('deadlines are converted to the reader\'s local time', dlRows.filter((r) => r.local).length >= dlRows.filter((r) => r.open).length && dlRows.some((r) => r.local));
   check('the footer links the page from every page', (await page.$('.footer-confs a[href$="/conference/"]')) !== null);
+  // Each row's workshop count is its own edition's — the number that edition's
+  // year page states — and a total over other years names its years. The row
+  // once carried NeurIPS's all-years 248 beside "NeurIPS 2026", and an AI
+  // assistant reported it as NeurIPS 2026's count.
+  const wsCells = await page.$$eval('.dl-table tbody tr', (trs) => trs.map((tr) => ({
+    yearPage: tr.querySelector('.dl-conf .small a')?.getAttribute('href') ?? '',
+    ed: tr.querySelector('.dl-ws-ed')?.textContent.trim() ?? '',
+    all: tr.querySelector('.dl-ws-all')?.textContent.trim() ?? null,
+  })));
+  const disagree = [];
+  for (const c of wsCells) {
+    await page.goto(new URL(c.yearPage, BASE).href, { waitUntil: 'domcontentloaded' });
+    const n = await page.$eval('.detail-head .statline strong', (s) => s.textContent.trim()).catch(() => null);
+    const want = n ? `${n} workshop${n === '1' ? '' : 's'}` : 'Workshops not announced yet';
+    if (c.ed !== want) disagree.push(`${c.yearPage}: row "${c.ed}", year page "${want}"`);
+  }
+  check(`every row's workshop count is its own edition's, as its year page states (${wsCells.length} rows)`, wsCells.length > 0 && disagree.length === 0, disagree.join('; '));
+  check('a total over other years names its years', wsCells.some((c) => c.all) && wsCells.every((c) => c.all === null || /^[\d,]+ (across \d{4}–\d{4}|in \d{4})$/.test(c.all)), wsCells.map((c) => c.all).join(' | '));
   // An edition the trackers know but no workshop does yet still has a page.
   const wsYears = new Set(apiTop.map((w) => `${w.conference}-${w.year}`));
   const only = eds.find((e) => e.paper_deadline && !wsYears.has(`${e.conference}-${e.year}`));
