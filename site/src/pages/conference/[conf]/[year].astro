@@ -3,7 +3,7 @@ import Base from '../../../components/Base.astro';
 import AlertsSignup from '../../../components/AlertsSignup.astro';
 import MarkdownExport from '../../../components/MarkdownExport.astro';
 import ConferenceWorkshopList from '../../../components/ConferenceWorkshopList.astro';
-import { workshops, conferences, editions, editionByKey, acceptanceRates, proposalCalls, latestProposalCall } from '../../../lib/data';
+import { workshops, conferences, editions, editionByKey, acceptanceRates, proposalCalls, latestProposalCall, countsFor } from '../../../lib/data';
 import { href, REPO_URL } from '../../../lib/site';
 import { formatDateSpan, formatDateYmd } from '../../../../../lib/dates.mjs';
 import { previousEdition, latestAcceptanceRate, formatRate } from '../../../../../lib/editions.mjs';
@@ -75,7 +75,17 @@ const call = latestProposalCall(proposalCalls, conf.id);
 const callThisYear = call && call.year === year ? call : null;
 
 const running = list.filter((w) => w.statusLabel !== 'Not running');
-const notRunning = list.length - running.length;
+// How many workshops, by the site's one counting rule (lib/workshop_counts.mjs):
+// a workshop's separate track entries count once, events the conference hosts
+// that its official list does not name are "other events", and not-running
+// editions are said apart. `list.length` counts rows, which is not that number.
+const counts = countsFor(conf.id, year);
+const nWs = counts.workshops;
+const nOther = counts.otherEvents;
+const notRunning = counts.notRunning;
+const otherEventsSentence = nOther
+  ? `${nOther} other event${nOther === 1 ? '' : 's'} at ${confName} ${year}, such as affinity groups and competitions, ${nOther === 1 ? 'is' : 'are'} listed too but ${nOther === 1 ? 'is' : 'are'} not on the official workshop list.`
+  : '';
 const openCalls = list.filter((w) => w.statusLabel === 'Open call');
 const nextOpen =
   [...openCalls].filter((w) => w.deadlineUtcMs != null).sort((a, b) => a.deadlineUtcMs - b.deadlineUtcMs)[0] ?? null;
@@ -116,10 +126,11 @@ const deadlineSentence = !main
     : `${confName} ${year}'s paper deadline has not been announced yet` + (prev ? `; ${confName} ${prev.year}'s was ${prev.paperDeadlineWallClock}.` : '.');
 const conferenceSentence = whenWhere ? `The conference ${edition?.over ? 'ran' : 'runs'} ${whenWhere}.` : '';
 const workshopsSentence = list.length
-  ? `${confName} ${year} has ${running.length} workshop${running.length === 1 ? '' : 's'} tracked here` +
+  ? `${confName} ${year} has ${nWs} workshop${nWs === 1 ? '' : 's'} tracked here` +
     (notRunning ? ` (plus ${notRunning} announced but not running)` : '') +
     (paperTotal ? `, with ${papersFmt} accepted papers` : '') +
     '. ' +
+    (otherEventsSentence ? `${otherEventsSentence} ` : '') +
     (openCalls.length
       ? `${openCalls.length} workshop${openCalls.length === 1 ? ' has' : 's have'} an open call for papers right now` +
         (nextOpen ? `; the next deadline is ${nextOpen.deadlineWallClock}.` : '.')
@@ -151,9 +162,9 @@ const description = main
       : 'not announced yet') +
     // The tracker's "city, country" rather than a workshop's venue-level
     // label: the description has ~160 characters and the venue is on the page.
-    `. Conference ${[dateSpan, main.place ?? whereLabel].filter(Boolean).join(', ') || 'dates to be announced'}. Plus ${running.length ? `all ${running.length} workshops and their deadlines` : 'every workshop as it is announced'}.`
+    `. Conference ${[dateSpan, main.place ?? whereLabel].filter(Boolean).join(', ') || 'dates to be announced'}. Plus ${nWs ? `all ${nWs} workshops and their deadlines` : 'every workshop as it is announced'}.`
   : `${confName} ${year} workshop submission deadlines, dates, topics, official websites, and accepted papers: ` +
-    `${running.length} workshops` +
+    `${nWs} workshops` +
     (paperTotal ? `, ${papersFmt} papers` : '') +
     (openCalls.length ? `, ${openCalls.length} open call${openCalls.length === 1 ? '' : 's'}` : '') +
     `. Updated daily.`;
@@ -184,10 +195,13 @@ const faqs: { q: string; a: string; url?: string }[] = [
   },
   {
     q: `How many workshops does ${confName} ${year} have?`,
-    a: running.length
-      ? `${running.length} ${confName} ${year} workshop${running.length === 1 ? ' is' : 's are'} tracked here` +
+    a: nWs || nOther
+      ? `${nWs} ${confName} ${year} workshop${nWs === 1 ? ' is' : 's are'} tracked here` +
+        (counts.trackEntries ? `, each counted once even where it takes submissions in separate tracks` : '') +
         (notRunning ? `, and ${notRunning} more ${notRunning === 1 ? 'was' : 'were'} announced but ${notRunning === 1 ? 'is' : 'are'} not running` : '') +
-        (paperTotal ? `. Together they list ${papersFmt} accepted papers.` : '.')
+        '.' +
+        (otherEventsSentence ? ` ${otherEventsSentence}` : '') +
+        (paperTotal ? ` Together they list ${papersFmt} accepted papers.` : '')
       : `None have been announced yet. ${confName} ${year} workshops are imported automatically once the conference publishes its accepted list; earlier years are listed on the ${confName} page.`,
   },
   ...(edition?.workshop_list_url
@@ -289,7 +303,7 @@ const hostOf = (u: string) => {
     <p class="conf-intro">{intro}</p>
     {list.length > 0 && (
       <div class="statline">
-        <span><strong>{running.length}</strong> workshops</span>
+        <span><strong>{nWs}</strong> workshops</span>
         {paperTotal > 0 && <span><strong>{papersFmt}</strong> papers</span>}
         <span><strong>{openCalls.length}</strong> open calls</span>
       </div>
@@ -365,7 +379,13 @@ const hostOf = (u: string) => {
 
   {list.length > 0 ? (
     <section class="conf-year">
-      <h2>All {list.length} workshops{sharedLocation && <span class="conf-year-where"> · {sharedLocation}</span>}</h2>
+      <h2>All {nWs} workshops{nOther > 0 && ` and ${nOther} other event${nOther === 1 ? '' : 's'}`}{sharedLocation && <span class="conf-year-where"> · {sharedLocation}</span>}</h2>
+      {(counts.trackEntries > 0 || notRunning > 0) && (
+        <p class="muted small conf-rows-note">
+          {counts.trackEntries > 0 && 'A workshop that takes submissions in separate tracks has a row for each track. '}
+          {notRunning > 0 && 'Workshops announced but not running are listed last.'}
+        </p>
+      )}
       <MarkdownExport
         exportUrl={href(`/exports/${conf.id}-${year}-workshops.md`)}
         filename={`${conf.id}-${year}-workshops.md`}
@@ -418,6 +438,7 @@ const hostOf = (u: string) => {
     .conf-main-note { margin: 0.8rem 0 0; }
     @media (max-width: 520px) { .conf-dates { grid-template-columns: 1fr; gap: 0.15rem 0; } .conf-dates dd { margin-bottom: 0.5rem; } }
     .conf-year { margin: 1.6rem 0; }
+    .conf-rows-note { margin: 0.2rem 0 0; }
     .conf-faq { margin: 2.4rem 0; max-width: 48rem; }
     .conf-faq dt { font-weight: 600; margin-top: 1rem; }
     .conf-faq dd { margin: 0.3rem 0 0; color: var(--muted); }

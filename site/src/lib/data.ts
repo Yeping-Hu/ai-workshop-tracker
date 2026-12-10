@@ -19,6 +19,8 @@ import {
 
 // @ts-ignore - shared plain-JS module at the repo root
 import { resolveEdition, loadAcceptanceRates } from '../../../lib/editions.mjs';
+// @ts-ignore - shared plain-JS module at the repo root
+import { countByEdition, sumCounts } from '../../../lib/workshop_counts.mjs';
 
 export type Workshop = Record<string, any>;
 export type Conference = Record<string, any>;
@@ -70,6 +72,26 @@ export const notRunning = workshops.filter((w: Workshop) => w.status === 'not_ru
 /** Summed from what loadWorkshops() already attached to each entry, rather
  *  than re-reading every paper cache a second time. */
 export const paperCount = workshops.reduce((n: number, w: Workshop) => n + (w.paperCount ?? 0), 0);
+
+/**
+ * How many workshops each conference-year has, by the one rule every page
+ * states a count with (lib/workshop_counts.mjs): a workshop's separate track
+ * entries count once, and an event acknowledged as absent from the official
+ * list is an "other event", never a workshop. `workshops.length` is the number
+ * of ENTRIES (pages, search records, API rows) and is never printed as a
+ * number of workshops; scripts/workshop_counts_test.mjs fails if a page does.
+ */
+export type WorkshopCounts = { workshops: number; otherEvents: number; notRunning: number; trackEntries: number };
+export const editionCounts: (WorkshopCounts & { conference: string; year: number })[] = countByEdition(workshops, editions);
+const NO_COUNTS: WorkshopCounts = { workshops: 0, otherEvents: 0, notRunning: 0, trackEntries: 0 };
+/** One conference-year's counts (zeros for an edition with no entries yet). */
+export const countsFor = (conference: string, year: number): WorkshopCounts =>
+  editionCounts.find((r) => r.conference === conference && r.year === year) ?? NO_COUNTS;
+/** A conference's counts across every year it has entries for. */
+export const countsForConference = (conference: string): WorkshopCounts =>
+  sumCounts(editionCounts.filter((r) => r.conference === conference));
+/** The whole site's counts: what the homepage, About and llms.txt say. */
+export const totalCounts: WorkshopCounts = sumCounts(editionCounts);
 
 /** Re-exported for pages that need a workshop's one-line identity. */
 export { workshopShortName, nameTokens };

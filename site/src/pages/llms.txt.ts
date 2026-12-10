@@ -2,7 +2,7 @@
  *  Derived from conferences.yml + workshop data, so new conferences (and current
  *  counts) appear here automatically on the next build. */
 import type { APIRoute } from 'astro';
-import { workshops, conferences, paperCount } from '../lib/data';
+import { conferences, paperCount, totalCounts } from '../lib/data';
 import { href } from '../lib/site';
 import { TOOLS } from '../lib/tools.mjs';
 
@@ -21,7 +21,7 @@ export const GET: APIRoute = ({ site }) => {
 
 > Submission deadlines, past editions, and accepted papers for the workshops of major AI / ML / Robotics conferences (${acronyms}). Community-maintained and open-source; deadlines should always be confirmed on each workshop's official page.
 
-The site tracks one entry per workshop *edition* (a workshop at a specific conference and year). Each entry records the call-for-papers submission deadline (normalized to a single timezone), key dates, the official website, organizers, topics, and — where the workshop uses OpenReview — its list of accepted papers. As of the latest build there are ${workshops.length} workshop editions and ${paperCount.toLocaleString('en-US')} accepted papers across ${confs.length} conferences; the site is rebuilt daily.
+The site tracks workshop *editions* (a workshop at a specific conference and year). Each has a page recording the call-for-papers submission deadline (normalized to a single timezone), key dates, the official website, organizers, topics, and — where the workshop uses OpenReview — its list of accepted papers; a workshop that takes submissions in separate tracks has a page per track, but is counted once. As of the latest build there are ${totalCounts.workshops.toLocaleString('en-US')} workshop editions and ${paperCount.toLocaleString('en-US')} accepted papers across ${confs.length} conferences${totalCounts.otherEvents ? `, plus ${totalCounts.otherEvents} other events (such as affinity groups and competitions) that are listed but are not on the conferences' official workshop lists` : ''}; the site is rebuilt daily.
 
 ## Data
 - [Workshops JSON API](${abs('/api/workshops.json')}): Machine-readable list of every tracked workshop edition with resolved deadlines, dates, status, topics, and paper counts. This is the canonical structured source — prefer it over scraping the HTML.

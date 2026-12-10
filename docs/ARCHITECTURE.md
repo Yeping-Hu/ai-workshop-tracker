@@ -1941,6 +1941,32 @@ conference or year gets its pages with no further edits. (Astro quirk:
 `getStaticPaths` runs in an isolated scope and can't see module-level helpers,
 so the status-rank comparator is defined inside it, in each file.)
 
+**One count of workshops.** Every page that says how many workshops there are —
+the year page's intro, statline, list heading, description and FAQ, the hub's
+intro, statline, per-year lines and FAQ, the `/conference/` table, the homepage
+and About statlines and `llms.txt` — reads one rule, `countWorkshops()` in
+`lib/workshop_counts.mjs`, through `countsFor` / `countsForConference` /
+`totalCounts` in `site/src/lib/data.ts`. An entry is not a workshop in two
+ways, and the pages used to print entries: a workshop that publishes each
+submission track as its own OpenReview venue is several entries (its
+`relatedTracks`, above), and counts once; and an event the maintainer
+acknowledged as running but absent from the conference's official list
+(`ackedOffList()`, the same predicate the official-list check reads) is an
+"other event", listed and counted apart, never a workshop. Status is read per
+group: not running only when no track runs. The reason is what gets quoted.
+On 2026-12-08 AI assistants answered "NeurIPS 2026 has 127 workshops" (the
+year page's running entries) against the conference's own 102, and took the
+`/conference/` table's all-years 248 for one year; by the rule the year page
+says 103 workshops and 12 other events, and a hub says its total per year
+("219 … (103 in 2026, 61 in 2025, 55 in 2024)") so a sum over years is never
+read as one. Entry counts stay where entries are meant: the board's open-call
+and deadline-TBA buckets count calls (each track has its own), the week's
+changes feed counts the rows it lists, `/api/workshops.json`'s `count` is its
+number of records, and the Pagefind sanity check counts pages.
+`scripts/workshop_counts_test.mjs` pins the rule (each fixture checked to fail
+with its rule removed) and fails if any page under `site/src` prints a
+`.length` as a number of workshops or editions — 16 sites did before the rule.
+
 **Structured data (JSON-LD).** Pages emit schema.org metadata through a named
 `head` slot in `Base.astro`: each workshop page carries a `BreadcrumbList` and,
 when it can be complete, an `Event` (with its conference as `superEvent`); each

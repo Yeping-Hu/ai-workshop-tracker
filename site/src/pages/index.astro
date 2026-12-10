@@ -12,6 +12,7 @@ import {
   proposalCalls,
   conferenceById,
   loadPaperCache,
+  totalCounts,
 } from '../lib/data';
 import { href, REPO_URL, ALERTS_API } from '../lib/site';
 // The sort picker's options and the count line's phrases come from the one
@@ -93,7 +94,7 @@ const datasetLd: Record<string, any> = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   name: 'AI Workshop Tracker — workshop deadlines & accepted papers',
-  description: `Submission deadlines, dates, and accepted-paper lists for ${workshops.length} workshop editions across major AI/ML/Robotics conferences (${_confNames.join(', ')}), including ${paperCount.toLocaleString('en-US')} accepted papers. Community-maintained and rebuilt daily.`,
+  description: `Submission deadlines, dates, and accepted-paper lists for ${totalCounts.workshops.toLocaleString('en-US')} workshop editions across major AI/ML/Robotics conferences (${_confNames.join(', ')}), including ${paperCount.toLocaleString('en-US')} accepted papers. Community-maintained and rebuilt daily.`,
   url: SITE ? SITE.href : 'https://aiworkshoptracker.com/',
   license: 'https://creativecommons.org/licenses/by/4.0/',
   isAccessibleForFree: true,
@@ -157,7 +158,7 @@ const datasetLd: Record<string, any> = {
       <span class="resultcount" id="searchCount"></span>
     </div>
     <div class="statline">
-      <span><strong>{workshops.length}</strong> workshop editions</span>
+      <span><strong>{totalCounts.workshops.toLocaleString('en-US')}</strong> workshop editions</span>
       <span><strong>{paperCount.toLocaleString('en-US')}</strong> papers</span>
       <span><strong>{upcomingWithDeadline.length}</strong> open calls</span>
     </div>

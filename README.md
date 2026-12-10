@@ -24,7 +24,7 @@ A static website that aggregates **AI/ML/Robotics conference workshop** informat
 - 🧰 **Free tools for researchers** at `/tools/`: a DOI finder, BibTeX from a DOI, RIS, ISBN, PubMed or URL, APA / MLA / IEEE / ACM references, LaTeX to PNG and SVG, Markdown and Excel to LaTeX, a LaTeX word count and an AoE time page, each a single page that runs in the browser and stores nothing
 - 🔗 **Tracks and past editions linked automatically** — workshops that split submissions across separate tracks, and series that return year after year, are cross-linked on every one of their pages, so landing on any single track shows the rest of the workshop and each track's own deadline
 
-Conference deadline trackers exist; *workshop* deadlines never had one. This fills that gap. Ships with 900+ real workshop editions (2024–2026, across all nine conferences) and 20,000+ accepted-paper titles imported from OpenReview venue records.
+Conference deadline trackers exist; *workshop* deadlines never had one. This fills that gap. Ships with nearly 900 workshop editions from 2024 on across all nine conferences (December 2026; a workshop's separate submission tracks counted once) and 20,000+ accepted-paper titles imported from OpenReview venue records.
 
 ## How it works
 

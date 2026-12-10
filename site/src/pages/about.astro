@@ -1,6 +1,6 @@
 ---
 import Base from '../components/Base.astro';
-import { workshops, conferences, paperCount } from '../lib/data';
+import { conferences, paperCount, totalCounts } from '../lib/data';
 import { REPO_URL, ALERTS_API, SUPPORT_URL, href } from '../lib/site';
 ---
 
@@ -13,7 +13,7 @@ import { REPO_URL, ALERTS_API, SUPPORT_URL, href } from '../lib/site';
       become searchable in one place.
     </p>
     <div class="statline">
-      <span><strong>{workshops.length}</strong> workshop editions</span>
+      <span><strong>{totalCounts.workshops.toLocaleString('en-US')}</strong> workshop editions</span>
       <span><strong>{paperCount.toLocaleString('en-US')}</strong> papers</span>
       <span><strong>{conferences.length}</strong> conferences</span>
     </div>

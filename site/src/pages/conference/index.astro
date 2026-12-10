@@ -1,6 +1,6 @@
 ---
 import Base from '../../components/Base.astro';
-import { workshops, conferences, editions, acceptanceRates } from '../../lib/data';
+import { workshops, conferences, editions, acceptanceRates, countsForConference } from '../../lib/data';
 import { href } from '../../lib/site';
 import { featuredEdition, previousEdition, editionOrder, typicalTiming, latestAcceptanceRate, formatRate } from '../../../../lib/editions.mjs';
 
@@ -27,7 +27,7 @@ const rows = conferences
       conf: c,
       ed,
       prev: ed && !ed.paper_deadline ? previousEdition(editions, c.id, ed.year) : null,
-      workshops: mine.length,
+      workshops: countsForConference(c.id).workshops,
       open: mine.filter((w: any) => w.statusLabel === 'Open call').length,
       timing: typicalTiming(editions, c.id, c.typical_month),
       rate: latestAcceptanceRate(acceptanceRates, c.id),

@@ -3,7 +3,7 @@ import Base from '../../components/Base.astro';
 import AlertsSignup from '../../components/AlertsSignup.astro';
 import MarkdownExport from '../../components/MarkdownExport.astro';
 import ConferenceWorkshopList from '../../components/ConferenceWorkshopList.astro';
-import { workshops, conferences, proposalCalls, latestProposalCall, editions, acceptanceRates } from '../../lib/data';
+import { workshops, conferences, proposalCalls, latestProposalCall, editions, acceptanceRates, countsFor, countsForConference } from '../../lib/data';
 import { href, REPO_URL } from '../../lib/site';
 import { formatDateYmd } from '../../../../lib/dates.mjs';
 import { featuredEdition, previousEdition, acceptanceHistory, formatRate } from '../../../../lib/editions.mjs';
@@ -72,6 +72,21 @@ const nextOpen =
     .filter((w) => w.deadlineUtcMs != null)
     .sort((a, b) => a.deadlineUtcMs - b.deadlineUtcMs)[0] ?? null;
 const paperTotal = list.reduce((n, w) => n + (w.paperCount ?? 0), 0);
+// How many workshops, by the site's one counting rule (lib/workshop_counts.mjs),
+// summed over the years: a workshop at one conference-year is one edition
+// however many track entries it has, and events the official list does not
+// name are counted apart. Said per year as well, newest first, so a total over
+// three years is never read as one year's.
+const totals = countsForConference(conf.id);
+const nEd = totals.workshops;
+const nOther = totals.otherEvents;
+const perYear = [...new Set(years)]
+  .sort((a, b) => b - a)
+  .map((y) => ({ year: y, n: countsFor(conf.id, y).workshops }));
+const perYearText = perYear.length > 1 ? perYear.map((r) => `${r.n.toLocaleString('en-US')} in ${r.year}`).join(', ') : '';
+const otherEventsSentence = nOther
+  ? `${nOther} other event${nOther === 1 ? '' : 's'}, such as affinity groups and competitions, ${nOther === 1 ? 'is' : 'are'} listed too but ${nOther === 1 ? 'is' : 'are'} not on the conference's official workshop list${nOther === 1 ? '' : 's'}.`
+  : '';
 
 const byYear = new Map<number, any[]>();
 for (const w of list) {
@@ -160,10 +175,12 @@ const description = main || latest
   ? (descParts.length > 2 ? `${descParts.slice(0, -1).join(', ')}, and ${descParts[descParts.length - 1]}` : descParts.join(' and ')) + '. Updated daily.'
   : `${confName} workshop submission deadlines, dates, topics, official websites, and accepted papers` +
     (yearRange ? `, ${yearRange}` : '') +
-    `. ${list.length} editions and ${paperTotal.toLocaleString('en-US')} papers tracked, updated daily.`;
+    `. ${nEd.toLocaleString('en-US')} workshop editions and ${paperTotal.toLocaleString('en-US')} papers tracked, updated daily.`;
 const intro =
-  `This page tracks ${list.length} ${confName} workshop edition${list.length === 1 ? '' : 's'}${span}, ` +
-  `with ${paperTotal.toLocaleString('en-US')} accepted papers. ` +
+  `This page tracks ${nEd.toLocaleString('en-US')} ${confName} workshop edition${nEd === 1 ? '' : 's'}${span}` +
+  (perYearText ? ` (${perYearText})` : '') +
+  `, with ${paperTotal.toLocaleString('en-US')} accepted papers. ` +
+  (otherEventsSentence ? `${otherEventsSentence} ` : '') +
   (openCalls.length
     ? `${openCalls.length} ${confName} workshop${openCalls.length === 1 ? ' has' : 's have'} an open call for papers right now` +
       (nextOpen ? `; the next deadline is ${nextOpen.deadlineWallClock}.` : '.')
@@ -199,9 +216,13 @@ const faqs = [
   {
     q: `How many ${confName} workshops are tracked here?`,
     a:
-      `${list.length} ${confName} workshop edition${list.length === 1 ? '' : 's'}` +
+      `${nEd.toLocaleString('en-US')} ${confName} workshop edition${nEd === 1 ? '' : 's'}` +
       (yearMin && yearMax && yearMin !== yearMax ? ` spanning ${yearMin}–${yearMax}` : '') +
-      `, together listing ${paperTotal.toLocaleString('en-US')} accepted papers.`,
+      (perYearText ? `: ${perYearText}` : '') +
+      '. ' +
+      (totals.trackEntries ? `A workshop is counted once per year even where it takes submissions in separate tracks. ` : '') +
+      (otherEventsSentence ? `${otherEventsSentence} ` : '') +
+      `Together they list ${paperTotal.toLocaleString('en-US')} accepted papers.`,
   },
   {
     q: `Where can I find accepted papers from ${confName} workshops?`,
@@ -250,7 +271,7 @@ const hostOf = (u: string) => {
     <h1>{confName} workshops</h1>
     <p class="conf-intro">{intro}</p>
     <div class="statline">
-      <span><strong>{list.length}</strong> workshop editions</span>
+      <span><strong>{nEd.toLocaleString('en-US')}</strong> workshop editions</span>
       <span><strong>{paperTotal.toLocaleString('en-US')}</strong> papers</span>
       <span><strong>{openCalls.length}</strong> open calls</span>
     </div>
@@ -310,6 +331,7 @@ const hostOf = (u: string) => {
     const yearUrl = href(`/conference/${conf.id}/${year}/`);
     const open = ws.filter((w: any) => w.statusLabel === 'Open call').length;
     const papers = ws.reduce((n: number, w: any) => n + (w.paperCount ?? 0), 0);
+    const yc = countsFor(conf.id, year);
     return inFull(year, ws) ? (
       <section class="conf-year">
         <h2><a href={yearUrl}>{confName} {year}</a>{where && <span class="conf-year-where"> · {where}</span>}</h2>
@@ -324,7 +346,8 @@ const hostOf = (u: string) => {
       <section class="conf-year conf-year-summary">
         <h2><a href={yearUrl}>{confName} {year}</a>{where && <span class="conf-year-where"> · {where}</span>}</h2>
         <p class="muted">
-          {ws.length} workshop{ws.length === 1 ? '' : 's'}
+          {yc.workshops} workshop{yc.workshops === 1 ? '' : 's'}
+          {yc.otherEvents > 0 && <Fragment> · {yc.otherEvents} other event{yc.otherEvents === 1 ? '' : 's'}</Fragment>}
           {papers > 0 && <Fragment> · {papers.toLocaleString('en-US')} accepted papers</Fragment>}
           {open > 0 && <Fragment> · {open} open call{open === 1 ? '' : 's'}</Fragment>}
           {' · '}<a href={yearUrl}>All {confName} {year} workshops →</a>

@@ -697,4 +697,4 @@ probe script. The same folder zips into a Claude skill for use in fresh sessions
 node scripts/discover_openreview.mjs --conf neurips --year 2026
 ```
 
-Run it when a conference announces its accepted workshop list (NeurIPS announces ~July, ICLR ~January, ICML ~March). The repo ships with all of 2024-2026 imported (900+ editions across nine conferences). To populate accepted-paper caches for them, run `node scripts/fetch_openreview.mjs` (fetches everything missing; the monthly workflow keeps recent years fresh).
+Run it when a conference announces its accepted workshop list (NeurIPS announces ~July, ICLR ~January, ICML ~March). The repo ships with all of 2024-2026 imported (nearly 900 workshop editions across nine conferences in December 2026). To populate accepted-paper caches for them, run `node scripts/fetch_openreview.mjs` (fetches everything missing; the monthly workflow keeps recent years fresh).
