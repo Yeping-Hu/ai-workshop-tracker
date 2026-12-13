@@ -855,6 +855,7 @@ pairs:
   - {a: iclr-2025-embodiedai, b: iclr-2026-icbinb, same: 0, judged: '2026-09-19', hash: 98a824cbce98, via: names}
   - {a: iclr-2025-embodiedai, b: iclr-2026-llm-reasoning, same: 0, judged: '2026-09-19', hash: 960c9b0a36cc, via: names}
   - {a: iclr-2025-embodiedai, b: iclr-2026-tsalm, same: 0, judged: '2026-09-19', hash: ad4a5d316d62, via: names}
+  - {a: iclr-2025-embodiedai, b: iclr-2027-spavle, same: 0, judged: '2026-12-13', hash: 9105bb6b60a4, via: names}
   - {a: iclr-2025-financial-ai, b: iclr-2026-afa, same: 0.79, judged: '2026-09-19', hash: e9a453528d33, via: names}
   - {a: iclr-2025-financial-ai, b: iclr-2026-malgai, same: 0, judged: '2026-09-19', hash: 9db517b5fab2, via: names}
   - {a: iclr-2025-fm-wild, b: iclr-2026-data-fm, same: 0.01, judged: '2026-09-19', hash: 946ea3a68683, via: names}
@@ -911,6 +912,7 @@ pairs:
   - {a: iclr-2026-lit, b: neurips-2025-lit, same: 0, judged: '2026-09-19', hash: 54561b9293d6, via: stem}
   - {a: iclr-2026-tsalm, b: neurips-2024-tsalm, same: 0.67, judged: '2026-09-19', hash: 0f9377612486, via: stem}
   - {a: iclr-2026-world-models, b: icml-2025-world-models, same: 0.12, judged: '2026-09-19', hash: 726a8b9abcd3, via: stem}
+  - {a: iclr-2027-spavle, b: neurips-2025-spavle, same: 0.99, judged: '2026-12-13', hash: b2895f2597c7, via: stem}
   - {a: icml-2024-accmlbio, b: icml-2025-es-fomo, same: 0, judged: '2026-09-19', hash: 8f8dc3a976ce, via: names}
   - {a: icml-2024-accmlbio, b: icml-2025-fm4ls, same: 0.02, judged: '2026-09-19', hash: cec8ca1d6f2e, via: names}
   - {a: icml-2024-accmlbio, b: icml-2025-fmsd, same: 0, judged: '2026-09-19', hash: bde47bdabb04, via: names}
