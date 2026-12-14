@@ -46,6 +46,7 @@ const REAL = [
   'Sidney, Australia',      // a real one-letter typo, once, against 48 Sydneys
   'NeurIPS Paris 2026',     // a real value: the venue's name, not a city
   'NeurIPS 2026',           // a real value naming no place whatsoever
+  'Sydney, NeurIPS 2026',   // a real value: a city, then the conference
 ];
 const canon = canonicalLocations(REAL);
 const shown = (v) => canon.get(v)?.label;
@@ -109,6 +110,13 @@ const placeKey = (v) => canon.get(v)?.key;
     placeKey('Sydney, Paris, Atlanta') !== placeKey('Sydney, Australia'));
   check('a city followed by its country is still one city',
     shown('Sydney, Australia') === 'Sydney, Australia');
+  // "NeurIPS 2026" is also a value on its own, so its key was taken for a city
+  // and "Sydney, NeurIPS 2026" named two: shown as written, and counted as a
+  // place of its own. A conference and a year name no city, wherever they sit.
+  check('"Sydney, NeurIPS 2026" is Sydney: a conference name is not a second city',
+    shown('Sydney, NeurIPS 2026') === 'Sydney, Australia', shown('Sydney, NeurIPS 2026'));
+  check('...and adds no place of its own',
+    placeKey('Sydney, NeurIPS 2026') === placeKey('Sydney, Australia'), placeKey('Sydney, NeurIPS 2026'));
   check('...and three-part civic addresses still fold',
     shown('Sydney, New South Wales, Australia') === 'Sydney, Australia',
     'New South Wales is not a city anyone else is in');

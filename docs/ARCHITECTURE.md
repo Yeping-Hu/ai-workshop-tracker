@@ -1590,7 +1590,10 @@ is intentionally *not* published yet; it is a site-internal derivation for now.
 
 It also publishes the derivations a client cannot compute from a single row:
 `location_label` and `location_distinguishes` (whether that conference-year runs
-in more than one place — a whole-corpus count), `deadline_change` (the note the
+in more than one place — a whole-corpus count; `canonicalLocations()` in
+`lib/workshops.mjs` shows each city's most common spelling, keeps a listing of
+several host cities as written, and never takes a conference and year —
+"NeurIPS 2026", wherever it sits in the value — for a city), `deadline_change` (the note the
 board prints, derived from the entry's history), and `deadline_wall_clock` /
 `abstract_deadline_wall_clock` (the formatted strings the board displays, so a
 client renders "Sep 26, 2026, 12:59 UTC" rather than re-printing the raw stored
