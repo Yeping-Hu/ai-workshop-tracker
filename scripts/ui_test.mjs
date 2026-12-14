@@ -618,8 +618,15 @@ check('page-saved paper shows its PDF link', mergedLinks.some((h) => h.pdf), JSO
 await page.goto(BASE, { waitUntil: 'networkidle' });
 await page.click('summary[data-facet-summary="year"]');
 await page.check('[data-facet="year"] input[data-f]'); // whatever the first year is
+// Closed before a result is touched, as a user would: a picker stays open
+// after a pick (several years can be chosen) and hangs over the first rows,
+// and whether it covers this star depends on where the first title wraps,
+// i.e. on the fonts and the data. Linux CI hit it on 2026-12-14, when two new
+// ICLR 2027 workshops changed the first 2027 result; macOS did not.
+await page.click('summary[data-facet-summary="year"]');
+await page.waitForFunction(() => !document.querySelector('summary[data-facet-summary="year"]').parentElement.open);
 await page.waitForSelector('#results .pf-result [data-star-ws]', { timeout: 10000 });
-const yearStars = await page.$$eval('#results .pf-result', (els) => els.filter((e) => e.querySelector('[data-star-ws]')).length);
+const yearStars =await page.$$eval('#results .pf-result', (els) => els.filter((e) => e.querySelector('[data-star-ws]')).length);
 const yearRows = (await page.$$('#results .pf-result')).length;
 check(`year-filtered results all starrable (${yearStars}/${yearRows})`, yearRows > 0 && yearStars === yearRows);
 const yBtn = await page.$('#results .pf-result [data-star-ws]');
