@@ -1,6 +1,23 @@
 {
-  "generated_at": "2026-12-07T20:03:33.740Z",
-  "since": "2026-12-01",
-  "until": "2026-12-07",
-  "events": []
+  "generated_at": "2026-12-15T02:27:36.757Z",
+  "since": "2026-12-08",
+  "until": "2026-12-14",
+  "events": [
+    {
+      "slug": "iclr-2027-aiwild",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": null,
+      "observed": "2026-12-13"
+    },
+    {
+      "slug": "iclr-2027-spavle",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": null,
+      "observed": "2026-12-13"
+    }
+  ]
 }
