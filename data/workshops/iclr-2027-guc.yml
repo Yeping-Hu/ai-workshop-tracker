@@ -1,0 +1,20 @@
+# --- Missing: submission deadline -----------------------------------------
+# Know it? Add two lines anywhere below, for example:
+#   submission_deadline: 2026-09-15 23:59    # or just a date: 2026-09-15
+#   timezone: AoE                            # AoE / UTC / America/Los_Angeles
+# Then click "Commit changes..." -> "Propose changes" to open a pull request.
+# It is validated automatically and usually merged within a day.
+# ---------------------------------------------------------------------------
+name: Generation Under Constraints (GUC 2027)
+acronym: GUC
+conference: iclr
+year: 2027
+website: https://iclr.cc/Conferences/2027
+location: San Francisco, CA, USA
+topics:
+  - generative-models
+  - llms
+openreview_venue_id: ICLR.cc/2027/Workshop/GUC
+submission_portal: openreview
+notes: Topics were auto-suggested and may be imprecise — edits welcome.
+added: '2026-12-20'
