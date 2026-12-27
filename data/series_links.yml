@@ -691,6 +691,7 @@ pairs:
   - {a: cvpr-2025-worldmodelbench, b: cvpr-2026-wmas, same: 0, judged: '2026-09-19', hash: 90835c342a1b, via: names}
   - {a: cvpr-2026-ai4va, b: eccv-2024-ai4va, same: 0.79, judged: '2026-09-19', hash: 30184df56278, via: stem}
   - {a: cvpr-2026-ai4va, b: eccv-2026-ai4va, same: 0.86, judged: '2026-09-19', hash: 22d088270741, via: stem}
+  - {a: cvpr-2026-apai, b: iclr-2027-apai, same: 0, judged: '2026-12-27', hash: e459035afab2, via: stem}
   - {a: cvpr-2026-fmea, b: neurips-2025-fmea, same: 0.23, judged: '2026-09-19', hash: c96876c8b066, via: stem}
   - {a: cvpr-2026-lovif, b: eccv-2026-lovif, same: 0.96, judged: '2026-09-19', hash: 2b9bb3bcd5c4, via: stem}
   - {a: eccv-2024-ai4va, b: eccv-2026-gen4avc, same: 0, judged: '2026-09-19', hash: a6a26ac5f245, via: names}
@@ -759,12 +760,14 @@ pairs:
   - {a: eccv-2024-wild3d, b: eccv-2026-fai, same: 0, judged: '2026-09-19', hash: e74783a8acc1, via: names}
   - {a: eccv-2024-wild3d, b: eccv-2026-s3dsgr, same: 0.01, judged: '2026-09-19', hash: a16e0f49f9b0, via: names}
   - {a: eccv-2026-aiw, b: icml-2025-aiw, same: 0, judged: '2026-09-19', hash: 42b14234bf7a, via: stem}
+  - {a: eccv-2026-beam, b: iclr-2027-beam, same: 0, judged: '2026-12-27', hash: 0f991a6cda72, via: stem}
   - {a: iclr-2024-bgpt, b: iclr-2025-delta, same: 0, judged: '2026-09-19', hash: 874a14388a1d, via: names}
   - {a: iclr-2024-bgpt, b: iclr-2025-dl4c, same: 0, judged: '2026-09-19', hash: 3b3436325c54, via: names}
   - {a: iclr-2024-bgpt, b: iclr-2025-icbinb, same: 0, judged: '2026-09-19', hash: 9bb416e89fc3, via: names}
   - {a: iclr-2024-bgpt, b: iclr-2025-mcdc, same: 0, judged: '2026-09-19', hash: 2cbd953d8c0d, via: names}
   - {a: iclr-2024-bgpt, b: iclr-2026-delta, same: 0, judged: '2026-09-19', hash: 34ffe3c79b86, via: names}
   - {a: iclr-2024-bgpt, b: iclr-2026-sci4dl, same: 0, judged: '2026-09-19', hash: 7d58822f68fa, via: names}
+  - {a: iclr-2024-bgpt, b: iclr-2027-coginterp, same: 0, judged: '2026-12-27', hash: 36cf69a512f2, via: names}
   - {a: iclr-2024-bgpt, b: iclr-2027-f3ml, same: 0.01, judged: '2026-12-20', hash: 49daa34cc9e2, via: names}
   - {a: iclr-2024-dmlr, b: iclr-2025-delta, same: 0, judged: '2026-09-19', hash: f46bfc359bb2, via: names}
   - {a: iclr-2024-dmlr, b: iclr-2025-mldpr, same: 0.12, judged: '2026-09-19', hash: 1bf016adf839, via: names}
@@ -777,6 +780,9 @@ pairs:
   - {a: iclr-2024-dmlr, b: iclr-2026-ml4rs-tutorial-track, same: 0, judged: '2026-09-19', hash: a7a023d5b1c9, via: names}
   - {a: iclr-2024-dmlr, b: iclr-2026-mlgenx, same: 0, judged: '2026-09-19', hash: 76d0eb1cb0ab, via: names}
   - {a: iclr-2024-dmlr, b: iclr-2027-f3ml, same: 0, judged: '2026-12-20', hash: 6f70d0a76f74, via: names}
+  - {a: iclr-2024-dmlr, b: iclr-2027-ml4rs-main-track, same: 0, judged: '2026-12-27', hash: c90076287f04, via: names}
+  - {a: iclr-2024-dmlr, b: iclr-2027-ml4rs-tiny-track, same: 0, judged: '2026-12-27', hash: 2ddd05932e4d, via: names}
+  - {a: iclr-2024-dmlr, b: iclr-2027-ml4rs-tutorial-track, same: 0, judged: '2026-12-27', hash: 911f204861cd, via: names}
   - {a: iclr-2024-dpfm, b: iclr-2025-data-problems, same: 0.99, judged: '2026-09-19', hash: ddb43a5a3241, via: names}
   - {a: iclr-2024-dpfm, b: iclr-2025-fm-wild, same: 0, judged: '2026-09-19', hash: f3f007c860e4, via: names}
   - {a: iclr-2024-dpfm, b: iclr-2025-question, same: 0, judged: '2026-09-19', hash: b4a94e837de2, via: names}
@@ -809,6 +815,9 @@ pairs:
   - {a: iclr-2024-mlgenx, b: iclr-2026-ml4rs-tiny-track, same: 0, judged: '2026-09-19', hash: 7a26516e1504, via: names}
   - {a: iclr-2024-mlgenx, b: iclr-2026-ml4rs-tutorial-track, same: 0, judged: '2026-09-19', hash: b222e7ffca05, via: names}
   - {a: iclr-2024-mlgenx, b: iclr-2027-f3ml, same: 0, judged: '2026-12-20', hash: 3b1fcbb485d9, via: names}
+  - {a: iclr-2024-mlgenx, b: iclr-2027-ml4rs-main-track, same: 0, judged: '2026-12-27', hash: 57648824636a, via: names}
+  - {a: iclr-2024-mlgenx, b: iclr-2027-ml4rs-tiny-track, same: 0, judged: '2026-12-27', hash: 6b4046fed2b8, via: names}
+  - {a: iclr-2024-mlgenx, b: iclr-2027-ml4rs-tutorial-track, same: 0, judged: '2026-12-27', hash: ce6ff032a8dc, via: names}
   - {a: iclr-2024-pml, b: iclr-2025-delta, same: 0, judged: '2026-09-19', hash: 1f17f75d5c6b, via: names}
   - {a: iclr-2024-pml, b: iclr-2025-mldpr, same: 0, judged: '2026-09-19', hash: 06b3f0a8617a, via: names}
   - {a: iclr-2024-pml, b: iclr-2025-mlgenx, same: 0, judged: '2026-09-19', hash: c108eed89b85, via: names}
@@ -820,6 +829,9 @@ pairs:
   - {a: iclr-2024-pml, b: iclr-2026-ml4rs-tutorial-track, same: 0, judged: '2026-09-19', hash: 18a009f2f7e3, via: names}
   - {a: iclr-2024-pml, b: iclr-2026-mlgenx, same: 0, judged: '2026-09-19', hash: e15bbdff1e85, via: names}
   - {a: iclr-2024-pml, b: iclr-2027-f3ml, same: 0, judged: '2026-12-20', hash: e7304b907f60, via: names}
+  - {a: iclr-2024-pml, b: iclr-2027-ml4rs-main-track, same: 0, judged: '2026-12-27', hash: 95b71e349c66, via: names}
+  - {a: iclr-2024-pml, b: iclr-2027-ml4rs-tiny-track, same: 0, judged: '2026-12-27', hash: 5843b80c3e9b, via: names}
+  - {a: iclr-2024-pml, b: iclr-2027-ml4rs-tutorial-track, same: 0, judged: '2026-12-27', hash: d6cdad42ece9, via: names}
   - {a: iclr-2024-r2-fm, b: iclr-2025-data-problems, same: 0, judged: '2026-09-19', hash: 5b63a960cdb8, via: names}
   - {a: iclr-2024-r2-fm, b: iclr-2025-fm-wild, same: 0, judged: '2026-09-19', hash: bdde15510e36, via: names}
   - {a: iclr-2024-r2-fm, b: iclr-2025-question, same: 0.01, judged: '2026-09-19', hash: 84798f7d0071, via: names}
@@ -839,10 +851,15 @@ pairs:
   - {a: iclr-2024-ts4h, b: neurips-2025-ts4h, same: 0.95, judged: '2026-09-19', hash: 3f460808e22a, via: stem}
   - {a: iclr-2025-agenticai, b: iclr-2026-afa, same: 0, judged: '2026-09-19', hash: 052c32436574, via: names}
   - {a: iclr-2025-agenticai, b: iclr-2026-reliable-autonomy, same: 0.01, judged: '2026-09-19', hash: 6d3c423914e9, via: names}
+  - {a: iclr-2025-agenticai, b: iclr-2027-agentic-ai-in-finance, same: 0, judged: '2026-12-27', hash: 2ef0f1c205f9, via: names}
+  - {a: iclr-2025-agenticai, b: iclr-2027-apai, same: 0, judged: '2026-12-27', hash: b457e7877790, via: names}
+  - {a: iclr-2025-agenticai, b: iclr-2027-beam, same: 0, judged: '2026-12-27', hash: c64776a9f77f, via: names}
+  - {a: iclr-2025-agenticai, b: iclr-2027-beyond-the-judge, same: 0, judged: '2026-12-27', hash: d9d3709ab6a0, via: names}
   - {a: iclr-2025-ai4mat, b: iclr-2026-aims, same: 0, judged: '2026-09-19', hash: 7ff2dbc1bddd, via: names}
   - {a: iclr-2025-ai4mat, b: iclr-2026-trustworthy-ai, same: 0, judged: '2026-09-19', hash: 18dbc507e4b9, via: names}
   - {a: iclr-2025-ai4mat, b: iclr-2027-bag, same: 0, judged: '2026-12-20', hash: 466fd27593d6, via: names}
   - {a: iclr-2025-bi-align, b: iclr-2026-hcair, same: 0, judged: '2026-09-19', hash: 75eb6cde7a7f, via: names}
+  - {a: iclr-2025-bi-align, b: iclr-2027-safevoiceagents, same: 0, judged: '2026-12-27', hash: 0d65d7151044, via: names}
   - {a: iclr-2025-buildingtrust, b: iclr-2026-hcair, same: 0, judged: '2026-09-19', hash: d7c13dd06e6e, via: names}
   - {a: iclr-2025-buildingtrust, b: iclr-2026-icbinb, same: 0, judged: '2026-09-19', hash: 82e796dee80c, via: names}
   - {a: iclr-2025-buildingtrust, b: iclr-2026-llm-reasoning, same: 0, judged: '2026-09-19', hash: 62e7d21454ce, via: names}
@@ -855,12 +872,18 @@ pairs:
   - {a: iclr-2025-delta, b: iclr-2026-ml4rs-tutorial-track, same: 0, judged: '2026-09-19', hash: 021f8116144b, via: names}
   - {a: iclr-2025-delta, b: iclr-2026-mlgenx, same: 0, judged: '2026-09-19', hash: 77ab35f5d547, via: names}
   - {a: iclr-2025-delta, b: iclr-2026-sci4dl, same: 0, judged: '2026-09-19', hash: c315d341b3c7, via: names}
+  - {a: iclr-2025-delta, b: iclr-2027-coginterp, same: 0, judged: '2026-12-27', hash: f6b188c0719b, via: names}
   - {a: iclr-2025-delta, b: iclr-2027-f3ml, same: 0, judged: '2026-12-20', hash: 87a91947c936, via: names}
+  - {a: iclr-2025-delta, b: iclr-2027-ml4rs-main-track, same: 0, judged: '2026-12-27', hash: 895f5729f665, via: names}
+  - {a: iclr-2025-delta, b: iclr-2027-ml4rs-tiny-track, same: 0, judged: '2026-12-27', hash: e53f048d66cd, via: names}
+  - {a: iclr-2025-delta, b: iclr-2027-ml4rs-tutorial-track, same: 0, judged: '2026-12-27', hash: cab1081bd21b, via: names}
   - {a: iclr-2025-dl4c, b: iclr-2026-delta, same: 0, judged: '2026-09-19', hash: ef875e591c5b, via: names}
   - {a: iclr-2025-dl4c, b: iclr-2026-sci4dl, same: 0, judged: '2026-09-19', hash: ce6f16430852, via: names}
+  - {a: iclr-2025-dl4c, b: iclr-2027-coginterp, same: 0, judged: '2026-12-27', hash: 5873cd7a9f5b, via: names}
   - {a: iclr-2025-embodiedai, b: iclr-2026-icbinb, same: 0, judged: '2026-09-19', hash: 98a824cbce98, via: names}
   - {a: iclr-2025-embodiedai, b: iclr-2026-llm-reasoning, same: 0, judged: '2026-09-19', hash: 960c9b0a36cc, via: names}
   - {a: iclr-2025-embodiedai, b: iclr-2026-tsalm, same: 0, judged: '2026-09-19', hash: ad4a5d316d62, via: names}
+  - {a: iclr-2025-embodiedai, b: iclr-2027-beam, same: 0, judged: '2026-12-27', hash: d3530e76e88f, via: names}
   - {a: iclr-2025-embodiedai, b: iclr-2027-spavle, same: 0, judged: '2026-12-13', hash: 9105bb6b60a4, via: names}
   - {a: iclr-2025-financial-ai, b: iclr-2026-afa, same: 0.79, judged: '2026-09-19', hash: e9a453528d33, via: names}
   - {a: iclr-2025-financial-ai, b: iclr-2026-malgai, same: 0, judged: '2026-09-19', hash: 9db517b5fab2, via: names}
@@ -872,39 +895,54 @@ pairs:
   - {a: iclr-2025-haic, b: neurips-2026-haic, same: 0.79, judged: '2026-09-19', hash: '385598900407', via: stem}
   - {a: iclr-2025-icbinb, b: iclr-2026-delta, same: 0, judged: '2026-09-19', hash: e1b9de25b337, via: names}
   - {a: iclr-2025-icbinb, b: iclr-2026-sci4dl, same: 0, judged: '2026-09-19', hash: 5a0a1b49f567, via: names}
+  - {a: iclr-2025-icbinb, b: iclr-2027-coginterp, same: 0, judged: '2026-12-27', hash: 88862b60aa39, via: names}
   - {a: iclr-2025-llm-reason-and-plan, b: iclr-2026-hcair, same: 0, judged: '2026-09-19', hash: c2cde7bcf835, via: names}
   - {a: iclr-2025-llm-reason-and-plan, b: iclr-2026-icbinb, same: 0, judged: '2026-09-19', hash: ae83e87acb99, via: names}
   - {a: iclr-2025-llm-reason-and-plan, b: iclr-2026-llm-reasoning, same: 0.2, judged: '2026-09-19', hash: bbb0c337928a, via: names}
   - {a: iclr-2025-llm-reason-and-plan, b: iclr-2026-tsalm, same: 0, judged: '2026-09-19', hash: 34d8091e490f, via: names}
   - {a: iclr-2025-mcdc, b: iclr-2026-delta, same: 0, judged: '2026-09-19', hash: f4e8cd57f4eb, via: names}
   - {a: iclr-2025-mcdc, b: iclr-2026-sci4dl, same: 0, judged: '2026-09-19', hash: 24ad73844634, via: names}
+  - {a: iclr-2025-mcdc, b: iclr-2027-coginterp, same: 0, judged: '2026-12-27', hash: 819bc9811347, via: names}
   - {a: iclr-2025-mldpr, b: iclr-2026-delta, same: 0, judged: '2026-09-19', hash: 4cb87c3c9017, via: names}
   - {a: iclr-2025-mldpr, b: iclr-2026-ml4rs-main-track, same: 0, judged: '2026-09-19', hash: 6e19a20f6055, via: names}
   - {a: iclr-2025-mldpr, b: iclr-2026-ml4rs-tiny-track, same: 0, judged: '2026-09-19', hash: 8093ab8ac09a, via: names}
   - {a: iclr-2025-mldpr, b: iclr-2026-ml4rs-tutorial-track, same: 0, judged: '2026-09-19', hash: f3dcbd1d99da, via: names}
   - {a: iclr-2025-mldpr, b: iclr-2026-mlgenx, same: 0, judged: '2026-09-19', hash: 1f8b16c106b2, via: names}
   - {a: iclr-2025-mldpr, b: iclr-2027-f3ml, same: 0, judged: '2026-12-20', hash: 587d1788b9d5, via: names}
+  - {a: iclr-2025-mldpr, b: iclr-2027-ml4rs-main-track, same: 0, judged: '2026-12-27', hash: 0fc5a3344b4d, via: names}
+  - {a: iclr-2025-mldpr, b: iclr-2027-ml4rs-tiny-track, same: 0, judged: '2026-12-27', hash: aca2e6530181, via: names}
+  - {a: iclr-2025-mldpr, b: iclr-2027-ml4rs-tutorial-track, same: 0, judged: '2026-12-27', hash: 4e0de72b16ec, via: names}
   - {a: iclr-2025-mlgenx, b: iclr-2026-delta, same: 0, judged: '2026-09-19', hash: c9491eb5c5a5, via: names}
   - {a: iclr-2025-mlgenx, b: iclr-2026-ml4rs-main-track, same: 0, judged: '2026-09-19', hash: 3269b9589529, via: names}
   - {a: iclr-2025-mlgenx, b: iclr-2026-ml4rs-tiny-track, same: 0, judged: '2026-09-19', hash: 069b5fcdcc7b, via: names}
   - {a: iclr-2025-mlgenx, b: iclr-2026-ml4rs-tutorial-track, same: 0, judged: '2026-09-19', hash: 38c4e9a2abed, via: names}
   - {a: iclr-2025-mlgenx, b: iclr-2027-f3ml, same: 0, judged: '2026-12-20', hash: 5fdf9bb5e5fe, via: names}
+  - {a: iclr-2025-mlgenx, b: iclr-2027-ml4rs-main-track, same: 0, judged: '2026-12-27', hash: a77b26147d30, via: names}
+  - {a: iclr-2025-mlgenx, b: iclr-2027-ml4rs-tiny-track, same: 0, judged: '2026-12-27', hash: 7f1577d8c410, via: names}
+  - {a: iclr-2025-mlgenx, b: iclr-2027-ml4rs-tutorial-track, same: 0, judged: '2026-12-27', hash: 06b48f96f787, via: names}
   - {a: iclr-2025-mlmp, b: iclr-2026-delta, same: 0, judged: '2026-09-19', hash: 098d61d2f1a4, via: names}
   - {a: iclr-2025-mlmp, b: iclr-2026-ml4rs-main-track, same: 0, judged: '2026-09-19', hash: 6edb7e377dcd, via: names}
   - {a: iclr-2025-mlmp, b: iclr-2026-ml4rs-tiny-track, same: 0, judged: '2026-09-19', hash: 0fca51957b64, via: names}
   - {a: iclr-2025-mlmp, b: iclr-2026-ml4rs-tutorial-track, same: 0, judged: '2026-09-19', hash: 6abd33f1e77d, via: names}
   - {a: iclr-2025-mlmp, b: iclr-2026-mlgenx, same: 0, judged: '2026-09-19', hash: e3996d5a1c1e, via: names}
   - {a: iclr-2025-mlmp, b: iclr-2027-f3ml, same: 0, judged: '2026-12-20', hash: 434dbcccc5ab, via: names}
+  - {a: iclr-2025-mlmp, b: iclr-2027-ml4rs-main-track, same: 0, judged: '2026-12-27', hash: 86092acd91a4, via: names}
+  - {a: iclr-2025-mlmp, b: iclr-2027-ml4rs-tiny-track, same: 0, judged: '2026-12-27', hash: 1c02189812c1, via: names}
+  - {a: iclr-2025-mlmp, b: iclr-2027-ml4rs-tutorial-track, same: 0, judged: '2026-12-27', hash: 8a4966d154ef, via: names}
   - {a: iclr-2025-mlmp-irt, b: iclr-2026-delta, same: 0, judged: '2026-09-19', hash: c30ff931bd75, via: names}
   - {a: iclr-2025-mlmp-irt, b: iclr-2026-ml4rs-main-track, same: 0, judged: '2026-09-19', hash: 90b0fc6f9588, via: names}
   - {a: iclr-2025-mlmp-irt, b: iclr-2026-ml4rs-tiny-track, same: 0, judged: '2026-09-19', hash: d3ff292d3b84, via: names}
   - {a: iclr-2025-mlmp-irt, b: iclr-2026-ml4rs-tutorial-track, same: 0, judged: '2026-09-19', hash: cbcea4edab4f, via: names}
   - {a: iclr-2025-mlmp-irt, b: iclr-2026-mlgenx, same: 0, judged: '2026-09-19', hash: 721b916f4418, via: names}
   - {a: iclr-2025-mlmp-irt, b: iclr-2027-f3ml, same: 0, judged: '2026-12-20', hash: a62af8ca2650, via: names}
+  - {a: iclr-2025-mlmp-irt, b: iclr-2027-ml4rs-main-track, same: 0, judged: '2026-12-27', hash: 9ad7ff32fded, via: names}
+  - {a: iclr-2025-mlmp-irt, b: iclr-2027-ml4rs-tiny-track, same: 0, judged: '2026-12-27', hash: 3fc62df11314, via: names}
+  - {a: iclr-2025-mlmp-irt, b: iclr-2027-ml4rs-tutorial-track, same: 0, judged: '2026-12-27', hash: 864cb5310fe9, via: names}
   - {a: iclr-2025-question, b: iclr-2026-data-fm, same: 0, judged: '2026-09-19', hash: 13dcb0c4d293, via: names}
   - {a: iclr-2025-question, b: iclr-2026-fm4science, same: 0, judged: '2026-09-19', hash: 6773ae2eeadb, via: names}
   - {a: iclr-2025-question, b: iclr-2026-hcair, same: 0, judged: '2026-09-19', hash: 5dbf48777022, via: names}
   - {a: iclr-2025-question, b: iclr-2026-reliable-autonomy, same: 0.01, judged: '2026-09-19', hash: b85607c03aec, via: names}
+  - {a: iclr-2025-question, b: iclr-2027-cao, same: 0, judged: '2026-12-27', hash: c81eae159be9, via: names}
   - {a: iclr-2025-sci-fm, b: iclr-2026-data-fm, same: 0.01, judged: '2026-09-19', hash: 2b6e84a07652, via: names}
   - {a: iclr-2025-sci-fm, b: iclr-2026-fm4science, same: 0.48, judged: '2026-09-19', hash: 09c52f5ab60a, via: names}
   - {a: iclr-2025-scope, b: iclr-2026-data-fm, same: 0, judged: '2026-09-19', hash: 1e900a17fa15, via: names}
@@ -919,15 +957,39 @@ pairs:
   - {a: iclr-2025-world-models, b: iclr-2026-realm-gen, same: 0, judged: '2026-09-19', hash: 1c6ba84bf0a7, via: names}
   - {a: iclr-2025-world-models, b: icml-2025-world-models, same: 0.05, judged: '2026-09-19', hash: 2b0c85a9f75d, via: stem}
   - {a: iclr-2025-xai4science, b: iclr-2026-sci4dl, same: 0.07, judged: '2026-09-19', hash: e9615d4d6ffd, via: names}
+  - {a: iclr-2026-afa, b: iclr-2027-agentic-ai-in-finance, same: 0.49, judged: '2026-12-27', hash: a8091b6d2bdc, via: names}
+  - {a: iclr-2026-afa, b: iclr-2027-apai, same: 0, judged: '2026-12-27', hash: a230f9687b4b, via: names}
+  - {a: iclr-2026-afa, b: iclr-2027-beyond-the-judge, same: 0, judged: '2026-12-27', hash: e33201fe0bd6, via: names}
+  - {a: iclr-2026-afaa, b: iclr-2027-beyond-the-judge, same: 0, judged: '2026-12-27', hash: b3ddcde35f2c, via: names}
   - {a: iclr-2026-ai4mat, b: iclr-2027-bag, same: 0, judged: '2026-12-20', hash: 13db807edfa6, via: names}
   - {a: iclr-2026-aims, b: iclr-2027-bag, same: 0, judged: '2026-12-20', hash: 9d9bd822e4a6, via: names}
+  - {a: iclr-2026-aiwild, b: iclr-2027-asbs, same: 0.01, judged: '2026-12-27', hash: 3993e31ef10a, via: names}
+  - {a: iclr-2026-delta, b: iclr-2027-coginterp, same: 0, judged: '2026-12-27', hash: 052ba7682302, via: names}
   - {a: iclr-2026-delta, b: iclr-2027-f3ml, same: 0, judged: '2026-12-20', hash: 8a8956c188f9, via: names}
+  - {a: iclr-2026-delta, b: iclr-2027-ml4rs-main-track, same: 0, judged: '2026-12-27', hash: f7e30b9d71c4, via: names}
+  - {a: iclr-2026-delta, b: iclr-2027-ml4rs-tiny-track, same: 0, judged: '2026-12-27', hash: 4530296d89d9, via: names}
+  - {a: iclr-2026-delta, b: iclr-2027-ml4rs-tutorial-track, same: 0, judged: '2026-12-27', hash: e1352a50ba65, via: names}
+  - {a: iclr-2026-hcair, b: iclr-2027-asbs, same: 0, judged: '2026-12-27', hash: 1ada205f4429, via: names}
+  - {a: iclr-2026-hcair, b: iclr-2027-coginterp, same: 0.01, judged: '2026-12-27', hash: 013fff6496c7, via: names}
+  - {a: iclr-2026-lit, b: iclr-2027-asbs, same: 0, judged: '2026-12-27', hash: 8c891d574a05, via: names}
   - {a: iclr-2026-lit, b: neurips-2025-lit, same: 0, judged: '2026-09-19', hash: 54561b9293d6, via: stem}
+  - {a: iclr-2026-lla, b: iclr-2027-rle, same: 0, judged: '2026-12-27', hash: 21d85fcc00ec, via: names}
+  - {a: iclr-2026-memagent, b: iclr-2027-beyond-the-judge, same: 0, judged: '2026-12-27', hash: 927573f21ed2, via: names}
   - {a: iclr-2026-ml4rs-main-track, b: iclr-2027-f3ml, same: 0, judged: '2026-12-20', hash: ce3c03d80974, via: names}
   - {a: iclr-2026-ml4rs-tiny-track, b: iclr-2027-f3ml, same: 0, judged: '2026-12-20', hash: ba11e62a5d87, via: names}
   - {a: iclr-2026-ml4rs-tutorial-track, b: iclr-2027-f3ml, same: 0, judged: '2026-12-20', hash: 68036d8e271d, via: names}
   - {a: iclr-2026-mlgenx, b: iclr-2027-f3ml, same: 0, judged: '2026-12-20', hash: 98cd2b6ed449, via: names}
+  - {a: iclr-2026-mlgenx, b: iclr-2027-ml4rs-main-track, same: 0, judged: '2026-12-27', hash: a9e8d2c7f903, via: names}
+  - {a: iclr-2026-mlgenx, b: iclr-2027-ml4rs-tiny-track, same: 0, judged: '2026-12-27', hash: 8b6dcb6b70d8, via: names}
+  - {a: iclr-2026-mlgenx, b: iclr-2027-ml4rs-tutorial-track, same: 0, judged: '2026-12-27', hash: 3c2a97b58bd5, via: names}
+  - {a: iclr-2026-reliable-autonomy, b: iclr-2027-agentic-ai-in-finance, same: 0, judged: '2026-12-27', hash: f3248c9dbfd2, via: names}
+  - {a: iclr-2026-reliable-autonomy, b: iclr-2027-apai, same: 0, judged: '2026-12-27', hash: d94a2645f909, via: names}
+  - {a: iclr-2026-reliable-autonomy, b: iclr-2027-beyond-the-judge, same: 0.01, judged: '2026-12-27', hash: e84893026262, via: names}
+  - {a: iclr-2026-reliable-autonomy, b: iclr-2027-cao, same: 0.04, judged: '2026-12-27', hash: 996f11feb5ba, via: names}
+  - {a: iclr-2026-sci4dl, b: iclr-2027-coginterp, same: 0, judged: '2026-12-27', hash: fc70d6abed47, via: names}
+  - {a: iclr-2026-trustworthy-ai, b: iclr-2027-asbs, same: 0, judged: '2026-12-27', hash: 92fb1549d89d, via: names}
   - {a: iclr-2026-trustworthy-ai, b: iclr-2027-bag, same: 0, judged: '2026-12-20', hash: 6af531b9d15b, via: names}
+  - {a: iclr-2026-trustworthy-ai, b: iclr-2027-safevoiceagents, same: 0, judged: '2026-12-27', hash: 692fe555e969, via: names}
   - {a: iclr-2026-tsalm, b: neurips-2024-tsalm, same: 0.67, judged: '2026-09-19', hash: 0f9377612486, via: stem}
   - {a: iclr-2026-world-models, b: icml-2025-world-models, same: 0.12, judged: '2026-09-19', hash: 726a8b9abcd3, via: stem}
   - {a: iclr-2027-spavle, b: neurips-2025-spavle, same: 0.99, judged: '2026-12-13', hash: b2895f2597c7, via: stem}
