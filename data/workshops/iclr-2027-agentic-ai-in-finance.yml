@@ -1,0 +1,21 @@
+name: Agentic AI in Finance
+acronym: Agentic_AI_in_Finance
+conference: iclr
+year: 2027
+website: https://sites.google.com/view/iclr2027-agentic-finance/home
+location: San Francisco, US
+topics:
+  - agents
+  - economics
+  - llms
+submission_deadline: 2027-02-02 11:59
+timezone: UTC
+deadline_notes: OpenReview-synced 2027-02-02 11:59 UTC (as of 2026-12-27) — extensions on OpenReview are applied automatically; verify on the website.
+deadline_history:
+  - value: 2027-02-02 11:59
+    recorded: '2026-12-27'
+    timezone: UTC
+openreview_venue_id: ICLR.cc/2027/Workshop/Agentic_AI_in_Finance
+submission_portal: openreview
+notes: Topics were auto-suggested and may be imprecise — edits welcome.
+added: '2026-12-27'
