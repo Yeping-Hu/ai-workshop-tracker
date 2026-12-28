@@ -1,71 +1,175 @@
 {
-  "generated_at": "2026-12-21T15:57:38.183Z",
-  "since": "2026-12-15",
-  "until": "2026-12-21",
+  "generated_at": "2026-12-28T17:07:04.946Z",
+  "since": "2026-12-22",
+  "until": "2026-12-28",
   "events": [
     {
-      "slug": "iclr-2027-aiwild",
-      "kind": "deadline_announced",
-      "days": null,
-      "old_utc": null,
-      "new_utc": "2027-02-02T12:00:00.000Z",
-      "observed": "2026-12-15"
-    },
-    {
-      "slug": "iclr-2027-spavle",
-      "kind": "deadline_announced",
-      "days": null,
-      "old_utc": null,
-      "new_utc": "2027-01-26T11:59:00.000Z",
-      "observed": "2026-12-16"
-    },
-    {
       "slug": "iclr-2027-aif",
-      "kind": "announced",
+      "kind": "deadline_announced",
       "days": null,
       "old_utc": null,
-      "new_utc": null,
-      "observed": "2026-12-20"
+      "new_utc": "2027-02-01T06:00:00.000Z",
+      "observed": "2026-12-22"
     },
     {
-      "slug": "iclr-2027-bag",
-      "kind": "announced",
-      "days": null,
-      "old_utc": null,
-      "new_utc": null,
-      "observed": "2026-12-20"
-    },
-    {
-      "slug": "iclr-2027-f3ml",
+      "slug": "iclr-2027-agentic-ai-in-finance",
       "kind": "announced",
       "days": null,
       "old_utc": null,
       "new_utc": "2027-02-02T11:59:00.000Z",
-      "observed": "2026-12-20"
+      "observed": "2026-12-27"
     },
     {
-      "slug": "iclr-2027-guc",
+      "slug": "iclr-2027-apai",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": "2027-02-01T08:00:00.000Z",
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-asbs",
       "kind": "announced",
       "days": null,
       "old_utc": null,
       "new_utc": null,
-      "observed": "2026-12-20"
+      "observed": "2026-12-27"
     },
     {
-      "slug": "iclr-2027-hai",
+      "slug": "iclr-2027-beam",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": "2027-02-01T08:00:00.000Z",
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-beyond-the-judge",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": "2027-02-02T11:59:00.000Z",
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-cao",
       "kind": "announced",
       "days": null,
       "old_utc": null,
       "new_utc": null,
-      "observed": "2026-12-20"
+      "observed": "2026-12-27"
     },
     {
-      "slug": "iclr-2027-hai",
+      "slug": "iclr-2027-coginterp",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": null,
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-cwr",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": null,
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-econevals",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": "2027-02-02T11:59:00.000Z",
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-gendisc",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": null,
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-goldilocks",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": "2027-02-02T11:59:00.000Z",
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-ml4rs-main-track",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": "2027-02-02T12:00:00.000Z",
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-ml4rs-tiny-track",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": "2027-02-02T12:00:00.000Z",
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-ml4rs-tutorial-track",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": "2027-02-02T12:00:00.000Z",
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-rle",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": null,
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-safevoiceagents",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": "2027-01-26T11:59:00.000Z",
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-tacos",
+      "kind": "announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": null,
+      "observed": "2026-12-27"
+    },
+    {
+      "slug": "iclr-2027-asbs",
       "kind": "deadline_announced",
       "days": null,
       "old_utc": null,
-      "new_utc": "2027-01-23T11:59:00.000Z",
-      "observed": "2026-12-21"
+      "new_utc": "2027-02-01T11:59:00.000Z",
+      "observed": "2026-12-28"
+    },
+    {
+      "slug": "iclr-2027-coginterp",
+      "kind": "deadline_announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": "2027-02-02T11:59:00.000Z",
+      "observed": "2026-12-28"
+    },
+    {
+      "slug": "iclr-2027-tacos",
+      "kind": "deadline_announced",
+      "days": null,
+      "old_utc": null,
+      "new_utc": "2027-01-28T11:59:00.000Z",
+      "observed": "2026-12-28"
     }
   ]
 }
